@@ -1,240 +1,333 @@
-// src/app/pages/faq/page.js
-// FAQ page with animated accordion and search
-
 'use client';
 
-import { useState, useMemo } from 'react';
-import dynamic from 'next/dynamic';
+/**
+ * FAQPageClient - Interactive FAQ page with animated accordion
+ * Client component handling animations and interactions
+ */
+
+import { useState, useRef } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import {
+  FiChevronDown,
+  FiSearch,
+  FiPackage,
+  FiTruck,
+  FiRefreshCw,
+  FiCreditCard,
+  FiShield,
+  FiHelpCircle,
+  FiMessageCircle,
+  FiPhone,
+  FiMail,
+} from 'react-icons/fi';
+import Link from 'next/link';
 import styles from './faq.module.css';
 
-const RevealOnScroll = dynamic(
-  () => import('@/components/effects/RevealOnScroll/RevealOnScroll'),
-  { ssr: false }
-);
-
-export const metadata = {
-  title: 'FAQ | BabyBliss Help Center',
-  description: 'Find answers to frequently asked questions about orders, delivery, returns, payments, and more at BabyBliss.',
-};
-
-// ─── FAQ Data ──────────────────────────────────────────────────────────────
-const faqCategories = [
+// ── FAQ Data ──────────────────────────────────────────────────────────────
+const FAQ_CATEGORIES = [
   {
     id: 'orders',
     label: 'Orders',
-    icon: '📦',
+    icon: <FiPackage />,
     color: '#FF6B9D',
     questions: [
       {
+        id: 'o1',
         q: 'How do I place an order on BabyBliss?',
-        a: 'Simply browse our catalog, add items to your cart, and proceed to checkout. You can pay via UPI, cards, net banking, wallets, or Cash on Delivery. You\'ll receive an order confirmation email within minutes.',
+        a: 'Placing an order is simple! Browse our products, add items to your cart, and proceed to checkout. You can pay via UPI, credit/debit card, net banking, or Cash on Delivery. Once confirmed, you\'ll receive an order confirmation email within minutes.',
       },
       {
-        q: 'Can I modify or cancel my order?',
-        a: 'You can modify or cancel your order within 24 hours of placing it, as long as it hasn\'t been shipped. Go to My Orders → Order Details → Cancel/Modify. For urgent changes, contact our support team.',
+        id: 'o2',
+        q: 'Can I modify or cancel my order after placing it?',
+        a: 'You can cancel or modify your order within 2 hours of placing it. Go to My Orders → select the order → click "Cancel/Modify". After 2 hours, the order enters processing and cannot be changed. Contact our support team immediately if you need urgent help.',
       },
       {
+        id: 'o3',
         q: 'How do I track my order?',
-        a: 'Track your order in real-time from My Orders in your account dashboard. You\'ll also receive SMS and email updates at every step — confirmed, shipped, out for delivery, and delivered.',
+        a: 'Once your order ships, you\'ll receive a tracking link via SMS and email. You can also track it in real-time from My Account → My Orders → Track Order. We partner with leading logistics companies for reliable tracking.',
       },
       {
-        q: 'What if an item is out of stock after I order?',
-        a: 'In the rare case an item becomes unavailable after your order, we\'ll notify you immediately and offer a full refund or a suitable alternative. We never keep you waiting without communication.',
+        id: 'o4',
+        q: 'What if an item is out of stock?',
+        a: 'Click "Notify Me" on the product page and we\'ll email you as soon as it\'s back in stock. For urgent needs, our support team can suggest similar in-stock alternatives.',
+      },
+      {
+        id: 'o5',
+        q: 'Can I place a bulk or wholesale order?',
+        a: 'Yes! For orders above ₹10,000, contact our B2B team at wholesale@babybliss.com for special pricing and dedicated account management.',
       },
     ],
   },
   {
     id: 'delivery',
     label: 'Delivery',
-    icon: '🚚',
+    icon: <FiTruck />,
     color: '#6C5CE7',
     questions: [
       {
+        id: 'd1',
+        q: 'What are the delivery charges?',
+        a: 'Delivery is FREE on all orders above ₹499. For orders below ₹499, a flat delivery fee of ₹49 applies. Express delivery (1-2 days) is available in select cities for ₹99 extra.',
+      },
+      {
+        id: 'd2',
         q: 'How long does delivery take?',
-        a: 'Standard delivery: 3–5 business days. Express delivery: 1–2 business days (available in Mumbai, Delhi, Bangalore, Hyderabad, Chennai, Pune, Kolkata). Remote areas may take 5–7 business days.',
+        a: 'Standard delivery takes 3-5 business days for metro cities and 5-7 days for other locations. Express delivery (available in 25+ cities) delivers in 1-2 business days. Remote areas may take up to 10 business days.',
       },
       {
-        q: 'Is delivery free?',
-        a: 'Yes! Free delivery on all orders above ₹499. For orders below ₹499, a flat ₹49 shipping fee applies. Express delivery is charged at ₹99 regardless of order value.',
+        id: 'd3',
+        q: 'Do you deliver across India?',
+        a: 'Yes, we deliver to 27,000+ pin codes across India including all major cities, tier-2, and tier-3 towns. Enter your pin code on the product page to check delivery availability.',
       },
       {
-        q: 'Do you deliver outside India?',
-        a: 'Currently, BabyBliss delivers only within India (all 28 states + UTs). International shipping is on our roadmap for 2025!',
+        id: 'd4',
+        q: 'What happens if I miss my delivery?',
+        a: 'Our delivery partner will attempt delivery 3 times. After 3 failed attempts, the package returns to our warehouse and we\'ll reach out to schedule redelivery. There\'s no additional charge for the first redelivery.',
       },
       {
-        q: 'What happens if I\'m not home during delivery?',
-        a: 'Our delivery partner will attempt delivery 3 times on different days. If all attempts fail, the package is returned to us and we\'ll issue a full refund including shipping charges.',
+        id: 'd5',
+        q: 'Can I schedule a specific delivery time?',
+        a: 'Yes, for Express Delivery orders in supported cities, you can choose a 2-hour delivery slot during checkout. Standard orders cannot be scheduled to a specific time.',
       },
     ],
   },
   {
     id: 'returns',
-    label: 'Returns & Refunds',
-    icon: '↩️',
+    label: 'Returns',
+    icon: <FiRefreshCw />,
     color: '#00D2A0',
     questions: [
       {
-        q: 'What is the return policy?',
-        a: 'We offer a 30-day no-questions return policy. Products must be unused, in original packaging, with all tags intact. Some exceptions apply for hygiene products (diapers, feeding items once opened).',
+        id: 'r1',
+        q: 'What is your return policy?',
+        a: 'We offer a hassle-free 30-day return policy for most products. Items must be unused, unwashed, in original packaging with tags attached. Some categories like diapers, breast pumps, and personalised items are non-returnable for hygiene reasons.',
       },
       {
+        id: 'r2',
         q: 'How do I initiate a return?',
-        a: 'Go to My Orders → Select the item → Request Return. Choose a pickup date, and our logistics partner will collect the item from your doorstep. No need to visit a store or post office.',
+        a: 'Go to My Orders → select the item → click "Return Item" → choose your reason → confirm. Our team will schedule a pickup within 24-48 hours. Refunds are processed within 5-7 business days after we receive the item.',
       },
       {
-        q: 'When will I receive my refund?',
-        a: 'Refunds are processed within 5–7 business days after we receive and inspect the returned item. UPI/card refunds typically appear within 3–5 days. Bank transfers may take up to 7 days.',
+        id: 'r3',
+        q: 'Can I exchange a product instead of returning it?',
+        a: 'Absolutely! During the return process, select "Exchange" instead of "Refund". You can exchange for a different size, color, or an entirely different product of equal or higher value (paying the difference).',
       },
       {
-        q: 'Can I exchange a product instead of returning?',
-        a: 'Yes! We support exchanges for a different size, color, or variant. If the exchanged item costs more, you\'ll pay the difference. If less, we refund the balance.',
+        id: 'r4',
+        q: 'What if I received a damaged or wrong product?',
+        a: 'We\'re so sorry! Please report within 48 hours via My Orders → "Report an Issue" with photos. We\'ll arrange an immediate replacement or full refund, whichever you prefer, at no extra cost.',
+      },
+      {
+        id: 'r5',
+        q: 'How long does the refund take?',
+        a: 'Once we receive and inspect your return, refunds are processed in 2-3 business days. The amount reflects in your account within 5-7 business days depending on your bank. UPI refunds typically arrive within 1-2 business days.',
       },
     ],
   },
   {
-    id: 'payment',
+    id: 'payments',
     label: 'Payments',
-    icon: '💳',
-    color: '#FECA57',
-    questions: [
-      {
-        q: 'What payment methods do you accept?',
-        a: 'We accept: UPI (Google Pay, PhonePe, Paytm), Debit & Credit Cards (Visa, Mastercard, Rupay, Amex), Net Banking (50+ banks), Digital Wallets (Paytm, Amazon Pay, MobiKwik), and Cash on Delivery.',
-      },
-      {
-        q: 'Is my payment information secure?',
-        a: 'Absolutely. We use 256-bit SSL encryption and are PCI-DSS compliant. We never store your card details. Payments are processed through Razorpay, India\'s most trusted payment gateway.',
-      },
-      {
-        q: 'Can I use multiple payment methods for one order?',
-        a: 'You can combine a coupon/promo code with any payment method, but currently one primary payment method per order. We\'re working on split payment support!',
-      },
-      {
-        q: 'Why was my payment declined?',
-        a: 'Common reasons: incorrect card details, insufficient funds, bank blocking online transactions, or expired card. Try another payment method or contact your bank. Our team can help at +91 1800-BLISS-1.',
-      },
-    ],
-  },
-  {
-    id: 'products',
-    label: 'Products & Safety',
-    icon: '🧸',
+    icon: <FiCreditCard />,
     color: '#FF9F43',
     questions: [
       {
-        q: 'Are all products safe for babies?',
-        a: 'Yes. Every product on BabyBliss undergoes a strict 3-step safety audit: (1) Brand certification check (BIS/ISO/CE), (2) Material safety review by our pediatric team, (3) Customer feedback monitoring. We only list products we\'d give our own children.',
+        id: 'p1',
+        q: 'What payment methods do you accept?',
+        a: 'We accept all major payment methods: UPI (GPay, PhonePe, Paytm), Credit/Debit Cards (Visa, Mastercard, RuPay), Net Banking, EMI (no-cost EMI on orders above ₹3,000), and Cash on Delivery (up to ₹10,000).',
       },
       {
-        q: 'How do you ensure product authenticity?',
-        a: 'We source directly from brand-authorized distributors and many brands directly. Every product comes with brand warranty and original packaging. We have zero tolerance for counterfeits.',
+        id: 'p2',
+        q: 'Is it safe to pay on BabyBliss?',
+        a: 'Yes, completely safe. We use 256-bit SSL encryption for all transactions. We\'re PCI-DSS compliant and powered by Razorpay — India\'s most trusted payment gateway. We never store your card details.',
       },
       {
-        q: 'Can I request a product that\'s not on the site?',
-        a: 'Absolutely! Use the "Request a Product" feature in your account or email us at products@babybliss.in. We add frequently requested products to our catalog.',
+        id: 'p3',
+        q: 'Are there any hidden charges?',
+        a: 'Never. The price you see is exactly what you pay (excluding delivery charges if applicable). All taxes are included in the displayed price. No hidden fees, no surprise charges at checkout.',
       },
       {
-        q: 'Do products have warranty?',
-        a: 'Yes. Most products come with brand warranty (6 months to 2 years). Warranty details are listed on each product page. Claims are handled directly with the brand, with our full support.',
+        id: 'p4',
+        q: 'Can I use multiple payment methods?',
+        a: 'You can use BabyBliss wallet credits or coupons along with any payment method. For example, pay ₹200 with wallet credits and the balance via UPI.',
+      },
+      {
+        id: 'p5',
+        q: 'How does Cash on Delivery work?',
+        a: 'COD is available on orders up to ₹10,000. Pay the exact amount to the delivery partner when your order arrives. COD orders typically take 1 extra day compared to prepaid orders.',
       },
     ],
   },
   {
     id: 'account',
-    label: 'Account & Membership',
-    icon: '👤',
+    label: 'Account & Safety',
+    icon: <FiShield />,
     color: '#54A0FF',
     questions: [
       {
-        q: 'Is it free to create an account?',
-        a: 'Completely free! Creating an account lets you track orders, save wishlists, earn reward points, get personalized recommendations, and access exclusive member deals.',
+        id: 'a1',
+        q: 'How do I create a BabyBliss account?',
+        a: 'Click "Sign Up" at the top right, enter your mobile number or email, verify with OTP, and you\'re done! You can also sign up with Google or Facebook for faster access.',
       },
       {
-        q: 'I forgot my password. What do I do?',
-        a: 'Click "Forgot Password" on the login page and enter your registered email. You\'ll receive a reset link within 2 minutes. If you don\'t see it, check your spam folder.',
+        id: 'a2',
+        q: 'I forgot my password. How do I reset it?',
+        a: 'Click "Forgot Password" on the login page, enter your registered email/mobile, and we\'ll send a reset link or OTP. The link is valid for 30 minutes. Contact support if you still can\'t access your account.',
       },
       {
-        q: 'Can I have multiple delivery addresses?',
-        a: 'Yes! Save up to 10 delivery addresses in your account (home, office, parents\' place, etc.). Mark one as default and easily switch during checkout.',
+        id: 'a3',
+        q: 'How do I update my delivery address?',
+        a: 'Go to My Account → Addresses → Add/Edit Address. You can save up to 5 addresses and mark one as default. Addresses can also be added or changed at checkout.',
       },
       {
-        q: 'How do BabyBliss Reward Points work?',
-        a: 'Earn 1 point for every ₹10 spent. 100 points = ₹10 discount. Points expire after 12 months. Bonus points on birthdays, reviews, and referrals. Check your points in the account dashboard.',
+        id: 'a4',
+        q: 'Is my personal data safe with BabyBliss?',
+        a: 'Your privacy is our priority. We\'re fully GDPR and PDPB compliant. We never sell your data to third parties. You can request data deletion anytime from My Account → Privacy Settings.',
       },
     ],
   },
 ];
 
-// ─── Main Page ──────────────────────────────────────────────────────────────
-export default function FAQPage() {
-  const [activeCategory, setActiveCategory] = useState('orders');
-  const [searchQuery, setSearchQuery] = useState('');
-  const [openItems, setOpenItems] = useState({});
-
-  // Search across all categories
-  const searchResults = useMemo(() => {
-    if (!searchQuery.trim()) return null;
-    const query = searchQuery.toLowerCase();
-    const results = [];
-    faqCategories.forEach((cat) => {
-      cat.questions.forEach((item) => {
-        if (
-          item.q.toLowerCase().includes(query) ||
-          item.a.toLowerCase().includes(query)
-        ) {
-          results.push({ ...item, category: cat.label, icon: cat.icon });
-        }
-      });
-    });
-    return results;
-  }, [searchQuery]);
-
-  function toggleItem(key) {
-    setOpenItems((prev) => ({ ...prev, [key]: !prev[key] }));
-  }
-
-  const activeData = faqCategories.find((c) => c.id === activeCategory);
+// ── AccordionItem ─────────────────────────────────────────────────────────
+function AccordionItem({ item, isOpen, onToggle }) {
+  const contentRef = useRef(null);
 
   return (
-    <main id="main-content">
-      {/* Hero */}
-      <section className={styles.hero} aria-label="FAQ page header">
-        <div className={styles.heroBg} aria-hidden="true">
-          <div className={styles.heroBlob} />
-        </div>
-        <div className={styles.heroContent}>
-          <div className={styles.badge}>❓ Help Center</div>
+    <div
+      className={`${styles.accordionItem} ${isOpen ? styles.accordionOpen : ''}`}
+    >
+      <button
+        className={styles.accordionTrigger}
+        onClick={onToggle}
+        aria-expanded={isOpen}
+        aria-controls={`faq-${item.id}`}
+        id={`faq-btn-${item.id}`}
+        type="button"
+      >
+        <span className={styles.question}>{item.q}</span>
+        <motion.span
+          className={styles.chevron}
+          animate={{ rotate: isOpen ? 180 : 0 }}
+          transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+          aria-hidden="true"
+        >
+          <FiChevronDown />
+        </motion.span>
+      </button>
+
+      <AnimatePresence initial={false}>
+        {isOpen && (
+          <motion.div
+            id={`faq-${item.id}`}
+            role="region"
+            aria-labelledby={`faq-btn-${item.id}`}
+            key="content"
+            initial={{ height: 0, opacity: 0 }}
+            animate={{
+              height: 'auto',
+              opacity: 1,
+              transition: {
+                height: { duration: 0.4, ease: [0.16, 1, 0.3, 1] },
+                opacity: { duration: 0.3, delay: 0.1 },
+              },
+            }}
+            exit={{
+              height: 0,
+              opacity: 0,
+              transition: {
+                height: { duration: 0.3, ease: [0.16, 1, 0.3, 1] },
+                opacity: { duration: 0.2 },
+              },
+            }}
+            style={{ overflow: 'hidden' }}
+          >
+            <div ref={contentRef} className={styles.answer}>
+              <p>{item.a}</p>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+}
+
+// ── Main Client Component ─────────────────────────────────────────────────
+export default function FAQPageClient() {
+  const [activeCategory, setActiveCategory] = useState('orders');
+  const [openItems, setOpenItems]           = useState(new Set());
+  const [searchQuery, setSearchQuery]       = useState('');
+
+  const currentCategory = FAQ_CATEGORIES.find((c) => c.id === activeCategory);
+
+  // ── Search filter ────────────────────────────────────────────────────
+  const filteredQuestions = searchQuery.trim()
+    ? FAQ_CATEGORIES.flatMap((cat) =>
+        cat.questions.filter(
+          (q) =>
+            q.q.toLowerCase().includes(searchQuery.toLowerCase()) ||
+            q.a.toLowerCase().includes(searchQuery.toLowerCase())
+        )
+      )
+    : currentCategory?.questions || [];
+
+  const isSearching = searchQuery.trim().length > 0;
+
+  // ── Toggle accordion ─────────────────────────────────────────────────
+  const toggleItem = (id) => {
+    setOpenItems((prev) => {
+      const next = new Set(prev);
+      if (next.has(id)) {
+        next.delete(id);
+      } else {
+        next.clear(); // single-open mode
+        next.add(id);
+      }
+      return next;
+    });
+  };
+
+  return (
+    <div className={styles.page}>
+
+      {/* ── Hero ──────────────────────────────────────────────────────── */}
+      <section className={styles.hero}>
+        <motion.div
+          className={styles.heroInner}
+          initial={{ opacity: 0, y: 40 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+        >
+          <span className={styles.heroBadge}>
+            <FiHelpCircle aria-hidden="true" />
+            Help Center
+          </span>
+
           <h1 className={styles.heroTitle}>
             Frequently Asked{' '}
-            <span className={styles.gradientText}>Questions</span>
+            <span className="gradient-text">Questions</span>
           </h1>
+
           <p className={styles.heroSubtitle}>
-            Everything you need to know about BabyBliss. Can&apos;t find your
-            answer?{' '}
-            <a href="/contact" className={styles.heroLink}>
-              Contact us
-            </a>
-            .
+            Can&apos;t find what you&apos;re looking for? Our support team is
+            available 24/7 to help you.
           </p>
 
-          {/* Search */}
+          {/* Search bar */}
           <div className={styles.searchWrapper}>
-            <label htmlFor="faq-search" className="sr-only">
-              Search FAQs
-            </label>
-            <span className={styles.searchIcon} aria-hidden="true">🔍</span>
+            <FiSearch className={styles.searchIcon} aria-hidden="true" />
             <input
-              id="faq-search"
               type="search"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search questions... e.g. 'refund', 'delivery time'"
               className={styles.searchInput}
-              aria-label="Search frequently asked questions"
+              placeholder="Search questions…"
+              value={searchQuery}
+              onChange={(e) => {
+                setSearchQuery(e.target.value);
+                setOpenItems(new Set());
+              }}
+              aria-label="Search FAQ questions"
             />
             {searchQuery && (
               <button
-                className={styles.clearSearch}
+                className={styles.searchClear}
                 onClick={() => setSearchQuery('')}
                 aria-label="Clear search"
                 type="button"
@@ -243,133 +336,159 @@ export default function FAQPage() {
               </button>
             )}
           </div>
-        </div>
+        </motion.div>
       </section>
 
-      {/* Search Results */}
-      {searchResults !== null && (
-        <section className={styles.searchResults} aria-live="polite" aria-label="Search results">
-          <div className={styles.searchResultsInner}>
-            <h2 className={styles.resultsTitle}>
-              {searchResults.length > 0
-                ? `${searchResults.length} result${searchResults.length !== 1 ? 's' : ''} for "${searchQuery}"`
-                : `No results for "${searchQuery}"`}
-            </h2>
-            {searchResults.length === 0 && (
-              <p className={styles.noResults}>
-                Try different keywords or{' '}
-                <a href="/contact">contact our support team</a>.
+      {/* ── Body ──────────────────────────────────────────────────────── */}
+      <section className={styles.body}>
+        <div className={styles.container}>
+
+          {/* ── Category Tabs ──────────────────────────────────────── */}
+          {!isSearching && (
+            <nav
+              className={styles.categoryNav}
+              aria-label="FAQ categories"
+              role="tablist"
+            >
+              {FAQ_CATEGORIES.map((cat) => (
+                <button
+                  key={cat.id}
+                  role="tab"
+                  aria-selected={activeCategory === cat.id}
+                  className={`${styles.categoryTab} ${
+                    activeCategory === cat.id ? styles.categoryTabActive : ''
+                  }`}
+                  onClick={() => {
+                    setActiveCategory(cat.id);
+                    setOpenItems(new Set());
+                  }}
+                  style={
+                    activeCategory === cat.id
+                      ? {
+                          '--tab-color': cat.color,
+                          borderColor: cat.color,
+                          color: cat.color,
+                        }
+                      : {}
+                  }
+                  type="button"
+                >
+                  <span className={styles.categoryIcon}>{cat.icon}</span>
+                  <span>{cat.label}</span>
+
+                  {activeCategory === cat.id && (
+                    <motion.span
+                      className={styles.categoryActiveBar}
+                      layoutId="faq-category-bar"
+                      style={{ backgroundColor: cat.color }}
+                      transition={{ type: 'spring', stiffness: 400, damping: 30 }}
+                    />
+                  )}
+                </button>
+              ))}
+            </nav>
+          )}
+
+          {/* ── Accordion ──────────────────────────────────────────── */}
+          <div className={styles.accordionWrapper} role="tabpanel">
+            {isSearching && (
+              <p className={styles.searchResultCount}>
+                {filteredQuestions.length === 0
+                  ? 'No results found.'
+                  : `${filteredQuestions.length} result${filteredQuestions.length !== 1 ? 's' : ''} for "${searchQuery}"`}
               </p>
             )}
-            {searchResults.map((result, i) => (
-              <div key={i} className={styles.resultItem}>
-                <div className={styles.resultMeta}>
-                  <span aria-hidden="true">{result.icon}</span>
-                  <span>{result.category}</span>
-                </div>
-                <h3 className={styles.resultQ}>{result.q}</h3>
-                <p className={styles.resultA}>{result.a}</p>
-              </div>
-            ))}
-          </div>
-        </section>
-      )}
 
-      {/* Main FAQ Content */}
-      {!searchQuery && (
-        <section className={styles.faqSection} aria-label="FAQ categories">
-          {/* Category tabs */}
-          <div className={styles.categories} role="tablist" aria-label="FAQ categories">
-            {faqCategories.map((cat) => (
-              <button
-                key={cat.id}
-                role="tab"
-                aria-selected={activeCategory === cat.id}
-                aria-controls={`panel-${cat.id}`}
-                id={`tab-${cat.id}`}
-                className={`${styles.categoryBtn} ${
-                  activeCategory === cat.id ? styles.categoryBtnActive : ''
-                }`}
-                onClick={() => setActiveCategory(cat.id)}
-                style={
-                  activeCategory === cat.id
-                    ? { borderColor: cat.color, color: cat.color }
-                    : {}
-                }
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={isSearching ? 'search' : activeCategory}
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -16 }}
+                transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
               >
-                <span aria-hidden="true">{cat.icon}</span>
-                {cat.label}
-              </button>
-            ))}
-          </div>
-
-          {/* Questions accordion */}
-          <div
-            className={styles.accordion}
-            role="tabpanel"
-            id={`panel-${activeCategory}`}
-            aria-labelledby={`tab-${activeCategory}`}
-          >
-            {activeData?.questions.map((item, index) => {
-              const key = `${activeCategory}-${index}`;
-              const isOpen = openItems[key];
-              return (
-                <RevealOnScroll key={key} variant="fadeUp" delay={index * 60}>
-                  <div
-                    className={`${styles.accordionItem} ${isOpen ? styles.accordionOpen : ''}`}
-                  >
+                {filteredQuestions.length === 0 && isSearching ? (
+                  <div className={styles.noResults}>
+                    <span className={styles.noResultsIcon}>🔍</span>
+                    <p>No questions match &quot;{searchQuery}&quot;</p>
                     <button
-                      className={styles.accordionQ}
-                      onClick={() => toggleItem(key)}
-                      aria-expanded={isOpen}
-                      aria-controls={`answer-${key}`}
-                      id={`question-${key}`}
+                      className={styles.noResultsReset}
+                      onClick={() => setSearchQuery('')}
+                      type="button"
                     >
-                      <span className={styles.accordionQText}>{item.q}</span>
-                      <span
-                        className={`${styles.accordionIcon} ${isOpen ? styles.accordionIconOpen : ''}`}
-                        aria-hidden="true"
-                        style={isOpen ? { color: activeData.color } : {}}
-                      >
-                        +
-                      </span>
+                      Clear search
                     </button>
-                    <div
-                      id={`answer-${key}`}
-                      role="region"
-                      aria-labelledby={`question-${key}`}
-                      className={`${styles.accordionA} ${isOpen ? styles.accordionAOpen : ''}`}
-                    >
-                      <p>{item.a}</p>
-                    </div>
                   </div>
-                </RevealOnScroll>
-              );
-            })}
+                ) : (
+                  filteredQuestions.map((item) => (
+                    <AccordionItem
+                      key={item.id}
+                      item={item}
+                      isOpen={openItems.has(item.id)}
+                      onToggle={() => toggleItem(item.id)}
+                    />
+                  ))
+                )}
+              </motion.div>
+            </AnimatePresence>
           </div>
-        </section>
-      )}
 
-      {/* Still need help CTA */}
-      <section className={styles.helpCta} aria-label="Need more help">
-        <RevealOnScroll variant="scaleUp">
-          <div className={styles.helpCtaInner}>
-            <div className={styles.helpEmoji} aria-hidden="true">🤝</div>
-            <h2 className={styles.helpTitle}>Still need help?</h2>
-            <p className={styles.helpText}>
-              Our friendly support team is just a message away.
+          {/* ── Still need help? ────────────────────────────────────── */}
+          <motion.div
+            className={styles.contactCard}
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.3 }}
+            transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+          >
+            <h2 className={styles.contactTitle}>
+              Still have questions?
+            </h2>
+            <p className={styles.contactSubtitle}>
+              Our friendly support team is here to help you 24/7.
             </p>
-            <div className={styles.helpActions}>
-              <a href="/contact" className={styles.helpBtnPrimary} aria-label="Contact our support team">
-                Contact Support
+
+            <div className={styles.contactOptions}>
+              <Link href="/contact" className={styles.contactOption}>
+                <span className={styles.contactOptionIcon}>
+                  <FiMessageCircle aria-hidden="true" />
+                </span>
+                <div>
+                  <strong>Live Chat</strong>
+                  <span>Available 24/7</span>
+                </div>
+              </Link>
+
+              <a
+                href="tel:+918001234567"
+                className={styles.contactOption}
+              >
+                <span className={styles.contactOptionIcon}>
+                  <FiPhone aria-hidden="true" />
+                </span>
+                <div>
+                  <strong>Call Us</strong>
+                  <span>+91-800-123-4567</span>
+                </div>
               </a>
-              <a href="tel:+911800254771" className={styles.helpBtnSecondary} aria-label="Call us at our toll-free number">
-                📞 Call Us
+
+              <a
+                href="mailto:support@babybliss.com"
+                className={styles.contactOption}
+              >
+                <span className={styles.contactOptionIcon}>
+                  <FiMail aria-hidden="true" />
+                </span>
+                <div>
+                  <strong>Email</strong>
+                  <span>support@babybliss.com</span>
+                </div>
               </a>
             </div>
-          </div>
-        </RevealOnScroll>
+          </motion.div>
+
+        </div>
       </section>
-    </main>
+    </div>
   );
 }
