@@ -1,0 +1,18 @@
+/* ProductGallery Styles */
+
+.galleryContainer {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+.galleryContainer > .thumbStrip {
+  width: 80px;
+  flex-shrink: 0;
+}
+
+@media (max-width: 640px) {
+  .galleryContainer {
+    flex-direction: column;
+  }
+}

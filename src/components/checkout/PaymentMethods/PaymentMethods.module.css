@@ -1,0 +1,432 @@
+/* src/components/checkout/PaymentMethods/PaymentMethods.module.css */
+
+.container {
+  background: var(--color-white);
+  border-radius: var(--radius-xl);
+  padding: 2rem;
+  box-shadow: var(--shadow-md);
+}
+
+.title {
+  font-family: var(--font-heading);
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--color-text);
+  margin-bottom: 1.5rem;
+}
+
+.methods {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.methodCard {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.methodCard:hover {
+  border-color: rgba(255, 107, 157, 0.3);
+  background: var(--color-bg-warm);
+}
+
+.methodActive {
+  border-color: var(--color-primary) !important;
+  background: rgba(255, 107, 157, 0.03) !important;
+  box-shadow: 0 0 0 3px rgba(255, 107, 157, 0.1);
+}
+
+.methodRadio {
+  flex-shrink: 0;
+}
+
+.radioOuter {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2px solid var(--color-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.3s ease;
+}
+
+.radioChecked {
+  border-color: var(--color-primary);
+}
+
+.radioInner {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--color-primary);
+}
+
+.methodIcon {
+  font-size: 1.5rem;
+  flex-shrink: 0;
+}
+
+.methodInfo {
+  display: flex;
+  flex-direction: column;
+}
+
+.methodName {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.methodDesc {
+  font-size: 0.8rem;
+  color: var(--color-text-lighter);
+}
+
+/* Payment form */
+.paymentForm {
+  overflow: hidden;
+  padding: 1.5rem;
+  background: var(--color-bg-alt);
+  border-radius: var(--radius-lg);
+  margin-bottom: 1.5rem;
+}
+
+/* Card preview */
+.cardPreview {
+  margin-bottom: 1.5rem;
+  display: flex;
+  justify-content: center;
+}
+
+.cardFront {
+  width: 320px;
+  max-width: 100%;
+  height: 190px;
+  background: linear-gradient(135deg, #2d3436 0%, #636e72 100%);
+  border-radius: 14px;
+  padding: 1.5rem;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  position: relative;
+  overflow: hidden;
+}
+
+.cardFront::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -50%;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.1), transparent);
+  pointer-events: none;
+}
+
+.cardChip {
+  width: 40px;
+  height: 30px;
+  background: linear-gradient(135deg, #feca57, #f9ca24);
+  border-radius: 6px;
+}
+
+.cardTypeIcon {
+  position: absolute;
+  top: 1.5rem;
+  right: 1.5rem;
+  font-size: 1rem;
+  font-weight: 700;
+  opacity: 0.8;
+  letter-spacing: 2px;
+}
+
+.cardNumber {
+  font-size: 1.2rem;
+  letter-spacing: 3px;
+  font-family: monospace;
+  text-align: center;
+}
+
+.cardBottom {
+  display: flex;
+  justify-content: space-between;
+}
+
+.cardLabel {
+  font-size: 0.6rem;
+  opacity: 0.6;
+  letter-spacing: 1px;
+  margin-bottom: 2px;
+}
+
+.cardValue {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* Card fields */
+.cardFields {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.fullWidth {
+  width: 100%;
+}
+
+.fieldRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+.field label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--color-text-light);
+}
+
+.field input,
+.bankSelect {
+  padding: 0.75rem 1rem;
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-md);
+  font-size: 0.9rem;
+  font-family: var(--font-body);
+  background: var(--color-white);
+  color: var(--color-text);
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+.field input:focus,
+.bankSelect:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(255, 107, 157, 0.1);
+}
+
+.inputError {
+  border-color: var(--color-red) !important;
+}
+
+.errorText {
+  font-size: 0.75rem;
+  color: var(--color-red);
+}
+
+.saveCard {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  color: var(--color-text-light);
+  cursor: pointer;
+  margin-top: 0.5rem;
+}
+
+.saveCard input[type="checkbox"] {
+  accent-color: var(--color-primary);
+  width: 16px;
+  height: 16px;
+}
+
+/* UPI */
+.upiApps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.upiApp {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1rem 0.5rem;
+  background: var(--color-white);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.upiApp:hover {
+  border-color: var(--color-primary);
+}
+
+.upiIcon {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+.upiName {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-text);
+  text-align: center;
+}
+
+.upiDivider {
+  text-align: center;
+  margin: 1rem 0;
+  position: relative;
+}
+
+.upiDivider::before,
+.upiDivider::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: calc(50% - 70px);
+  height: 1px;
+  background: var(--color-border);
+}
+
+.upiDivider::before {
+  left: 0;
+}
+
+.upiDivider::after {
+  right: 0;
+}
+
+.upiDivider span {
+  font-size: 0.8rem;
+  color: var(--color-text-lighter);
+  padding: 0 1rem;
+  background: var(--color-bg-alt);
+}
+
+/* Net banking */
+.bankSelect {
+  width: 100%;
+}
+
+.infoText {
+  font-size: 0.85rem;
+  color: var(--color-text-light);
+  margin-bottom: 1rem;
+}
+
+/* COD */
+.codInfo {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+}
+
+.codIcon {
+  font-size: 2rem;
+}
+
+.codTitle {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--color-text);
+  margin-bottom: 0.25rem;
+}
+
+.codDesc {
+  font-size: 0.85rem;
+  color: var(--color-text-light);
+  line-height: 1.5;
+}
+
+/* Actions */
+.actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.backButton {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  border: 2px solid var(--color-border);
+  background: transparent;
+  border-radius: var(--radius-lg);
+  color: var(--color-text-light);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.backButton:hover {
+  border-color: var(--color-text-light);
+}
+
+.payButton {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.85rem 2.5rem;
+  background: linear-gradient(135deg, var(--color-green), #00c896);
+  color: white;
+  border: none;
+  border-radius: var(--radius-lg);
+  font-size: 1rem;
+  font-weight: 700;
+  font-family: var(--font-heading);
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(0, 210, 160, 0.3);
+  transition: all 0.3s ease;
+}
+
+.payButton:hover {
+  box-shadow: 0 6px 25px rgba(0, 210, 160, 0.4);
+}
+
+@media (max-width: 640px) {
+  .upiApps {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .actions {
+    flex-direction: column;
+  }
+
+  .backButton,
+  .payButton {
+    justify-content: center;
+    width: 100%;
+  }
+
+  .container {
+    padding: 1.5rem;
+  }
+
+  .cardFront {
+    height: 170px;
+    padding: 1.25rem;
+  }
+}

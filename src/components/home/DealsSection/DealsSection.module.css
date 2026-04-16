@@ -1,0 +1,37 @@
+/* DealsSection Styles */
+
+.section {
+  padding: 64px 0;
+  background: linear-gradient(180deg, #fff8fa 0%, #ffffff 100%);
+}
+
+.navBtn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: white;
+  border: 2px solid #e5e7eb;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #374151;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transition: all 0.2s ease;
+}
+
+.navBtn:hover {
+  background: #FF6B9D;
+  color: white;
+  border-color: #FF6B9D;
+}
+
+@media (max-width: 640px) {
+  .navBtn {
+    display: none;
+  }
+}

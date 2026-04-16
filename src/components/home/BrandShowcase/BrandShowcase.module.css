@@ -1,0 +1,11 @@
+/* BrandShowcase Styles */
+
+.brandLogo {
+  transition: filter 0.4s ease, transform 0.3s ease;
+  filter: grayscale(100%) brightness(0.7);
+}
+
+.brandLogo:hover {
+  filter: grayscale(0%) brightness(1);
+  transform: scale(1.08);
+}

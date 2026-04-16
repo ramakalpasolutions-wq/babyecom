@@ -1,0 +1,25 @@
+/* ============================================
+   RevealOnScroll - Styles
+   ============================================ */
+
+.revealWrapper {
+  /* Ensure GPU acceleration for smooth animations */
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+}
+
+/* Prevent flash of unstyled content before JS loads */
+.revealWrapper[data-state='hidden'] {
+  opacity: 0;
+}
+
+/* ===== REDUCED MOTION ===== */
+@media (prefers-reduced-motion: reduce) {
+  .revealWrapper {
+    will-change: auto;
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    clip-path: none !important;
+  }
+}

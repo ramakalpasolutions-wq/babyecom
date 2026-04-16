@@ -1,0 +1,56 @@
+/* HeroSlider Styles */
+
+.heroContainer {
+  height: 580px;
+  min-height: 480px;
+}
+
+@media (min-width: 768px) {
+  .heroContainer {
+    height: 640px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .heroContainer {
+    height: 700px;
+  }
+}
+
+.bgPattern {
+  position: absolute;
+  inset: 0;
+  opacity: 0.6;
+}
+
+/* Nav buttons */
+.navBtn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: white;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  color: #374151;
+  transition: all 0.2s ease;
+}
+
+.navBtn:hover {
+  background: #FF6B9D;
+  color: white;
+  transform: translateY(-50%) scale(1.1);
+}
+
+@media (max-width: 640px) {
+  .navBtn {
+    display: none;
+  }
+}

@@ -1,26 +1,1414 @@
-@import "tailwindcss";
+/* ============================================================
+   BabyBliss - Global Styles
+   src/app/globals.css
 
+   Load order:
+   1. Tailwind directives (base → components → utilities)
+   2. CSS Custom Properties (design tokens)
+   3. Modern CSS Reset
+   4. Typography base styles
+   5. Animation keyframes
+   6. Utility classes (supplement Tailwind)
+   7. Component-level global overrides (Swiper, Lenis, etc.)
+   8. Accessibility styles
+   9. Print styles
+   ============================================================ */
+
+/* ────────────────────────────────────────────────────────────
+   1. TAILWIND CSS DIRECTIVES
+   ─────────────────────────────────────────────────────────── */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ────────────────────────────────────────────────────────────
+   2. CSS CUSTOM PROPERTIES (Design Tokens)
+   All values reference these variables for easy theming.
+   ─────────────────────────────────────────────────────────── */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* ── Brand Colors ─────────────────────────────────── */
+  --color-primary:          #FF6B9D;   /* Playful Pink */
+  --color-primary-dark:     #e8558a;   /* Hover/active state */
+  --color-primary-light:    #ffb3d1;   /* Tinted backgrounds */
+  --color-primary-pale:     #fff0f5;   /* Very light tint */
+
+  --color-secondary:        #6C5CE7;   /* Soft Purple */
+  --color-secondary-dark:   #5649d4;
+  --color-secondary-light:  #a29bfe;
+  --color-secondary-pale:   #f0efff;
+
+  /* ── Accent Colors ────────────────────────────────── */
+  --color-accent-yellow:    #FECA57;
+  --color-accent-green:     #00D2A0;
+  --color-accent-orange:    #FF9F43;
+  --color-accent-blue:      #54A0FF;
+  --color-accent-red:       #FF6B6B;
+  --color-accent-cyan:      #81ECEC;
+  --color-accent-pink-dark: #e84393;
+
+  /* ── Semantic Colors ──────────────────────────────── */
+  --color-success:          #00D2A0;
+  --color-warning:          #FECA57;
+  --color-error:            #FF6B6B;
+  --color-info:             #54A0FF;
+
+  /* ── Background Colors ───────────────────────────── */
+  --color-bg-primary:       #FFFFFF;
+  --color-bg-soft:          #FFF8FA;   /* Warm off-white with pink tint */
+  --color-bg-secondary:     #F8F9FA;
+  --color-bg-tertiary:      #F3F4F6;
+  --color-bg-card:          #FFFFFF;
+  --color-bg-overlay:       rgba(0, 0, 0, 0.5);
+
+  /* ── Text Colors ─────────────────────────────────── */
+  --color-text-primary:     #1a1a2e;   /* Deep navy (not pure black) */
+  --color-text-secondary:   #4a4a6a;   /* Muted navy */
+  --color-text-tertiary:    #6b7280;   /* Gray */
+  --color-text-muted:       #9ca3af;   /* Light gray */
+  --color-text-inverse:     #FFFFFF;   /* On dark backgrounds */
+  --color-text-link:        var(--color-primary);
+  --color-text-link-hover:  var(--color-primary-dark);
+
+  /* ── Border Colors ───────────────────────────────── */
+  --color-border:           #E5E7EB;
+  --color-border-hover:     #D1D5DB;
+  --color-border-focus:     var(--color-primary);
+  --color-border-strong:    #9CA3AF;
+
+  /* ── Gradients ───────────────────────────────────── */
+  --gradient-primary:
+    linear-gradient(135deg, #FF6B9D 0%, #6C5CE7 100%);
+  --gradient-primary-soft:
+    linear-gradient(135deg, rgba(255,107,157,0.15) 0%, rgba(108,92,231,0.15) 100%);
+  --gradient-yellow-orange:
+    linear-gradient(135deg, #FECA57 0%, #FF9F43 100%);
+  --gradient-green-blue:
+    linear-gradient(135deg, #00D2A0 0%, #54A0FF 100%);
+  --gradient-sunset:
+    linear-gradient(135deg, #FF6B6B 0%, #FECA57 100%);
+  --gradient-hero:
+    linear-gradient(180deg, rgba(255,107,157,0.08) 0%, rgba(108,92,231,0.04) 100%);
+  --gradient-card-shine:
+    linear-gradient(135deg, rgba(255,255,255,0.4) 0%, rgba(255,255,255,0) 60%);
+
+  /* ── Shadows ─────────────────────────────────────── */
+  --shadow-xs:              0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-sm:              0 2px 8px rgba(0, 0, 0, 0.06);
+  --shadow-md:              0 4px 16px rgba(0, 0, 0, 0.08);
+  --shadow-lg:              0 8px 30px rgba(0, 0, 0, 0.1);
+  --shadow-xl:              0 20px 60px rgba(0, 0, 0, 0.1);
+  --shadow-2xl:             0 40px 100px rgba(0, 0, 0, 0.12);
+
+  /* Brand-colored shadows */
+  --shadow-pink:            0 10px 40px rgba(255, 107, 157, 0.2);
+  --shadow-pink-sm:         0 4px 16px rgba(255, 107, 157, 0.15);
+  --shadow-pink-lg:         0 20px 60px rgba(255, 107, 157, 0.3);
+  --shadow-purple:          0 10px 40px rgba(108, 92, 231, 0.2);
+  --shadow-elevated:        0 20px 60px rgba(0, 0, 0, 0.1);
+  --shadow-card:            0 4px 20px rgba(0, 0, 0, 0.06);
+  --shadow-card-hover:      0 12px 40px rgba(255, 107, 157, 0.15);
+
+  /* Glow effects */
+  --glow-pink:              0 0 20px rgba(255, 107, 157, 0.4);
+  --glow-purple:            0 0 20px rgba(108, 92, 231, 0.4);
+
+  /* ── Border Radii ────────────────────────────────── */
+  --radius-xs:              4px;
+  --radius-sm:              8px;
+  --radius-md:              12px;
+  --radius-lg:              16px;
+  --radius-xl:              20px;
+  --radius-2xl:             24px;
+  --radius-3xl:             32px;
+  --radius-full:            9999px;
+
+  /* ── Spacing Scale ───────────────────────────────── */
+  /* Base 4px grid – aligns with Tailwind's default scale */
+  --space-1:   4px;
+  --space-2:   8px;
+  --space-3:   12px;
+  --space-4:   16px;
+  --space-5:   20px;
+  --space-6:   24px;
+  --space-8:   32px;
+  --space-10:  40px;
+  --space-12:  48px;
+  --space-16:  64px;
+  --space-20:  80px;
+  --space-24:  96px;
+  --space-32:  128px;
+
+  /* ── Typography ──────────────────────────────────── */
+  --font-heading:  var(--font-fredoka,  'Fredoka',  'system-ui', sans-serif);
+  --font-body:     var(--font-poppins,  'Poppins',  'system-ui', sans-serif);
+  --font-mono:     'Fira Code', 'Cascadia Code', 'Consolas', monospace;
+
+  /* Font size scale (fluid type) */
+  --text-xs:    0.75rem;      /*  12px */
+  --text-sm:    0.813rem;     /*  13px */
+  --text-base:  0.938rem;     /*  15px */
+  --text-md:    1rem;         /*  16px */
+  --text-lg:    1.125rem;     /*  18px */
+  --text-xl:    1.25rem;      /*  20px */
+  --text-2xl:   1.5rem;       /*  24px */
+  --text-3xl:   1.875rem;     /*  30px */
+  --text-4xl:   2.25rem;      /*  36px */
+  --text-5xl:   3rem;         /*  48px */
+  --text-6xl:   3.75rem;      /*  60px */
+  --text-7xl:   4.5rem;       /*  72px */
+
+  /* Line heights */
+  --leading-tight:    1.2;
+  --leading-snug:     1.35;
+  --leading-normal:   1.5;
+  --leading-relaxed:  1.7;
+  --leading-loose:    2;
+
+  /* ── Transitions ─────────────────────────────────── */
+  --ease-out:       cubic-bezier(0.0, 0.0, 0.2, 1.0);
+  --ease-in:        cubic-bezier(0.4, 0.0, 1.0, 1.0);
+  --ease-in-out:    cubic-bezier(0.4, 0.0, 0.2, 1.0);
+  --ease-smooth:    cubic-bezier(0.16, 1, 0.3, 1);   /* Spring-like */
+  --ease-bounce:    cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-elastic:   cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  --ease-back:      cubic-bezier(0.36, 0.07, 0.19, 0.97);
+
+  --duration-instant:   50ms;
+  --duration-fast:      150ms;
+  --duration-normal:    300ms;
+  --duration-slow:      500ms;
+  --duration-slower:    800ms;
+  --duration-slowest:   1200ms;
+
+  /* Shorthand transition values */
+  --transition-fast:    150ms var(--ease-smooth);
+  --transition-normal:  300ms var(--ease-smooth);
+  --transition-slow:    500ms var(--ease-smooth);
+
+  /* ── Z-Index Scale ───────────────────────────────── */
+  --z-below:        -1;
+  --z-base:          0;
+  --z-raised:       10;
+  --z-dropdown:    100;
+  --z-sticky:      200;
+  --z-header:      300;
+  --z-overlay:     400;
+  --z-modal:       500;
+  --z-popover:     600;
+  --z-toast:       700;
+  --z-tooltip:     800;
+  --z-cursor:      900;
+  --z-skip-link: 10000;
+
+  /* ── Layout ──────────────────────────────────────── */
+  --container-sm:    640px;
+  --container-md:    768px;
+  --container-lg:    1024px;
+  --container-xl:    1280px;
+  --container-2xl:   1536px;
+
+  --header-height:   0px;     /* Updated dynamically by Header.js */
+  --topbar-height:   40px;    /* Announcement bar height */
+  --nav-height:      72px;    /* Main nav height */
+  --footer-height:   auto;
+
+  /* Section vertical padding */
+  --section-py:      clamp(64px, 8vw, 120px);
+  --section-px:      clamp(16px, 4vw, 48px);
+
+  /* ── Component Sizes ─────────────────────────────── */
+  --btn-height-sm:   34px;
+  --btn-height-md:   44px;
+  --btn-height-lg:   54px;
+  --btn-height-xl:   64px;
+
+  --input-height-sm: 36px;
+  --input-height-md: 48px;
+  --input-height-lg: 56px;
+
+  --card-radius:     var(--radius-lg);
+  --card-shadow:     var(--shadow-card);
+  --card-shadow-hover: var(--shadow-card-hover);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+/* ────────────────────────────────────────────────────────────
+   3. MODERN CSS RESET
+   Based on Josh Comeau's CSS Reset + Andy Bell's Reset
+   ─────────────────────────────────────────────────────────── */
+@layer base {
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  /* Box sizing – all elements include padding/border in their size */
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+    /* Remove tap highlight on mobile (prevents blue flash on click) */
+    -webkit-tap-highlight-color: transparent;
+    /* Prevent overscroll on iOS Safari elements */
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Remove default margins */
+  * {
+    margin: 0;
+  }
+
+  /* Root font size – 16px base, allows rem units to work correctly */
+  html {
+    font-size: 16px;
+    /* Smooth scroll only when not overridden by Lenis */
+    scroll-behavior: smooth;
+    /* Font rendering */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    /* Prevent horizontal overflow */
+    overflow-x: hidden;
+    /* Allow taller content to scroll */
+    overflow-y: auto;
+    /* Intrinsic web design */
+    height: 100%;
+  }
+
+  body {
+    /* Ensure body takes full height */
+    min-height: 100%;
+    min-height: 100dvh; /* Dynamic viewport height for mobile browsers */
+    /* Line height for readability */
+    line-height: var(--leading-normal, 1.5);
+    /* Prevent horizontal scrollbar from content overflow */
+    overflow-x: hidden;
+    /* Typography */
+    font-family: var(--font-body);
+    color: var(--color-text-primary);
+    background-color: var(--color-bg-primary);
+    /* Improve text rendering on retina */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Remove built-in form typography styles */
+  input,
+  button,
+  textarea,
+  select {
+    font: inherit;
+    color: inherit;
+  }
+
+  /* Remove default button styles */
+  button {
+    cursor: pointer;
+    background: none;
+    border: none;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Avoid text overflows */
+  p,
+  h1, h2, h3, h4, h5, h6 {
+    overflow-wrap: break-word;
+    hyphens: auto;
+  }
+
+  /* Improve media defaults */
+  img,
+  picture,
+  video,
+  canvas,
+  svg {
+    display: block;
+    max-width: 100%;
+    height: auto;
+  }
+
+  /* Remove list styles on ul/ol with role="list"
+     (Navigation, breadcrumbs, etc.) */
+  ul[role='list'],
+  ol[role='list'] {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  /* Default link styles */
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  /* Table improvements */
+  table {
+    border-collapse: collapse;
+    border-spacing: 0;
+  }
+
+  /* Remove fieldset default styles */
+  fieldset {
+    border: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  /* Textarea resize – only vertical by default */
+  textarea {
+    resize: vertical;
+  }
+
+  /* Remove number input spinners */
+  input[type='number']::-webkit-inner-spin-button,
+  input[type='number']::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    appearance: none;
+    margin: 0;
+  }
+  input[type='number'] {
+    -moz-appearance: textfield;
+    appearance: textfield;
+  }
+
+  /* Remove search input cancel button */
+  input[type='search']::-webkit-search-decoration,
+  input[type='search']::-webkit-search-cancel-button,
+  input[type='search']::-webkit-search-results-button,
+  input[type='search']::-webkit-search-results-decoration {
+    -webkit-appearance: none;
+  }
+
+  /* Range input base styles */
+  input[type='range'] {
+    -webkit-appearance: none;
+    appearance: none;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  /* Improve hr */
+  hr {
+    border: none;
+    border-top: 1px solid var(--color-border);
+    height: 1px;
+    margin: 0;
+  }
+
+  /* Create root stacking context */
+  #__next,
+  #root {
+    isolation: isolate;
+    min-height: 100dvh;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* ────────────────────────────────────────────────────────────
+   4. TYPOGRAPHY BASE STYLES
+   ─────────────────────────────────────────────────────────── */
+@layer base {
+
+  /* Heading font – Fredoka (playful, rounded) */
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    line-height: var(--leading-tight, 1.2);
+    color: var(--color-text-primary);
+    /* Prevent orphans in short headings */
+    text-wrap: balance;
+  }
+
+  h1 { font-size: clamp(1.875rem, 4vw, 3.75rem);  font-weight: 700; }
+  h2 { font-size: clamp(1.5rem,   3vw, 2.5rem);   font-weight: 700; }
+  h3 { font-size: clamp(1.25rem,  2.5vw, 1.875rem); font-weight: 600; }
+  h4 { font-size: clamp(1.125rem, 2vw, 1.5rem);   font-weight: 600; }
+  h5 { font-size: clamp(1rem,     1.8vw, 1.25rem); font-weight: 500; }
+  h6 { font-size: clamp(0.938rem, 1.5vw, 1rem);   font-weight: 500; }
+
+  /* Body text */
+  p {
+    font-family: var(--font-body);
+    font-size: var(--text-base, 0.938rem);
+    line-height: var(--leading-relaxed, 1.7);
+    color: var(--color-text-secondary);
+    text-wrap: pretty;
+  }
+
+  /* Lead paragraph (larger intro text) */
+  p.lead {
+    font-size: var(--text-lg, 1.125rem);
+    color: var(--color-text-secondary);
+    line-height: var(--leading-relaxed);
+  }
+
+  /* Small text */
+  small {
+    font-size: var(--text-xs, 0.75rem);
+    color: var(--color-text-muted);
+  }
+
+  /* Strong */
+  strong, b {
+    font-weight: 600;
+    color: var(--color-text-primary);
+  }
+
+  /* Code */
+  code {
+    font-family: var(--font-mono);
+    font-size: 0.875em;
+    background: var(--color-bg-tertiary);
+    padding: 0.1em 0.4em;
+    border-radius: var(--radius-xs);
+    color: var(--color-primary);
+  }
+
+  pre code {
+    background: none;
+    padding: 0;
+    color: inherit;
+    font-size: inherit;
+  }
+
+  /* Blockquote */
+  blockquote {
+    border-left: 4px solid var(--color-primary);
+    padding-left: var(--space-4);
+    margin: var(--space-6) 0;
+    font-style: italic;
+    color: var(--color-text-secondary);
+  }
+
+  /* Lists */
+  ul, ol {
+    padding-left: var(--space-5);
+    line-height: var(--leading-relaxed);
+    color: var(--color-text-secondary);
+  }
+
+  li {
+    margin-bottom: var(--space-1);
+  }
+
+  /* Labels */
+  label {
+    font-family: var(--font-body);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    color: var(--color-text-primary);
+    display: block;
+    margin-bottom: var(--space-1);
+    cursor: pointer;
+  }
+}
+
+/* ────────────────────────────────────────────────────────────
+   5. ANIMATION KEYFRAMES
+   All reusable @keyframes defined globally.
+   Component-specific animations stay in their .module.css files.
+   ─────────────────────────────────────────────────────────── */
+@layer base {
+
+  /* ── Loading / Skeleton ─────────────────────────── */
+  @keyframes shimmer {
+    0%   { transform: translateX(-100%); }
+    100% { transform: translateX(200%); }
+  }
+
+  @keyframes shimmer-ltr {
+    0%   { background-position: -200% center; }
+    100% { background-position: 200%  center; }
+  }
+
+  @keyframes pulse-soft {
+    0%, 100% { opacity: 1; }
+    50%       { opacity: 0.6; }
+  }
+
+  /* ── Entrance Animations ────────────────────────── */
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+
+  @keyframes fadeOut {
+    from { opacity: 1; }
+    to   { opacity: 0; }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to   { opacity: 1; transform: translateY(0);    }
+  }
+
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-40px); }
+    to   { opacity: 1; transform: translateY(0);     }
+  }
+
+  @keyframes fadeLeft {
+    from { opacity: 0; transform: translateX(40px); }
+    to   { opacity: 1; transform: translateX(0);    }
+  }
+
+  @keyframes fadeRight {
+    from { opacity: 0; transform: translateX(-40px); }
+    to   { opacity: 1; transform: translateX(0);     }
+  }
+
+  @keyframes scaleUp {
+    from { opacity: 0; transform: scale(0.85); }
+    to   { opacity: 1; transform: scale(1);    }
+  }
+
+  @keyframes scaleDown {
+    from { opacity: 0; transform: scale(1.15); }
+    to   { opacity: 1; transform: scale(1);    }
+  }
+
+  @keyframes blurIn {
+    from { opacity: 0; filter: blur(12px); transform: scale(1.05); }
+    to   { opacity: 1; filter: blur(0);    transform: scale(1);    }
+  }
+
+  @keyframes slideInUp {
+    from { transform: translateY(100%); opacity: 0; }
+    to   { transform: translateY(0);    opacity: 1; }
+  }
+
+  @keyframes slideOutDown {
+    from { transform: translateY(0);    opacity: 1; }
+    to   { transform: translateY(100%); opacity: 0; }
+  }
+
+  @keyframes slideInLeft {
+    from { transform: translateX(-100%); opacity: 0; }
+    to   { transform: translateX(0);     opacity: 1; }
+  }
+
+  @keyframes slideInRight {
+    from { transform: translateX(100%); opacity: 0; }
+    to   { transform: translateX(0);    opacity: 1; }
+  }
+
+  @keyframes clipReveal {
+    from { clip-path: inset(0 100% 0 0); opacity: 0; }
+    to   { clip-path: inset(0 0%   0 0); opacity: 1; }
+  }
+
+  @keyframes clipRevealBottom {
+    from { clip-path: inset(100% 0 0 0); }
+    to   { clip-path: inset(0%   0 0 0); }
+  }
+
+  /* ── Loop Animations ────────────────────────────── */
+  @keyframes float {
+    0%, 100% { transform: translateY(0px);   }
+    50%       { transform: translateY(-12px); }
+  }
+
+  @keyframes floatRotate {
+    0%   { transform: translateY(0px)   rotate(0deg);   }
+    50%  { transform: translateY(-10px) rotate(5deg);   }
+    100% { transform: translateY(0px)   rotate(0deg);   }
+  }
+
+  @keyframes floatSway {
+    0%, 100% { transform: translateY(0px)   translateX(0px);  }
+    25%       { transform: translateY(-8px)  translateX(5px);  }
+    75%       { transform: translateY(-4px)  translateX(-5px); }
+  }
+
+  @keyframes spin {
+    from { transform: rotate(0deg);   }
+    to   { transform: rotate(360deg); }
+  }
+
+  @keyframes spinSlow {
+    from { transform: rotate(0deg);   }
+    to   { transform: rotate(360deg); }
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0);    animation-timing-function: cubic-bezier(0.8, 0, 1, 1);    }
+    50%       { transform: translateY(-25%); animation-timing-function: cubic-bezier(0, 0, 0.2, 1); }
+  }
+
+  @keyframes bounceIn {
+    0%   { transform: scale(0.3);  opacity: 0; }
+    50%  { transform: scale(1.05); opacity: 1; }
+    70%  { transform: scale(0.9);              }
+    100% { transform: scale(1);                }
+  }
+
+  @keyframes rubberBand {
+    0%   { transform: scaleX(1);    }
+    30%  { transform: scaleX(1.25) scaleY(0.75); }
+    40%  { transform: scaleX(0.75) scaleY(1.25); }
+    50%  { transform: scaleX(1.15) scaleY(0.85); }
+    65%  { transform: scaleX(0.95) scaleY(1.05); }
+    75%  { transform: scaleX(1.05) scaleY(0.95); }
+    100% { transform: scaleX(1);    }
+  }
+
+  @keyframes heartbeat {
+    0%   { transform: scale(1);    }
+    14%  { transform: scale(1.15); }
+    28%  { transform: scale(1);    }
+    42%  { transform: scale(1.15); }
+    70%  { transform: scale(1);    }
+  }
+
+  @keyframes wiggle {
+    0%, 100% { transform: rotate(-3deg); }
+    50%       { transform: rotate(3deg);  }
+  }
+
+  @keyframes shake {
+    0%, 100% { transform: translateX(0);     }
+    20%       { transform: translateX(-8px);  }
+    40%       { transform: translateX(8px);   }
+    60%       { transform: translateX(-4px);  }
+    80%       { transform: translateX(4px);   }
+  }
+
+  /* ── Gradient Animations ───────────────────────── */
+  @keyframes gradient-x {
+    0%, 100% { background-position: 0%   50%; }
+    50%       { background-position: 100% 50%; }
+  }
+
+  @keyframes gradient-y {
+    0%, 100% { background-position: 50% 0%;   }
+    50%       { background-position: 50% 100%; }
+  }
+
+  @keyframes gradient-xy {
+    0%   { background-position: 0%   0%;   }
+    25%  { background-position: 100% 0%;   }
+    50%  { background-position: 100% 100%; }
+    75%  { background-position: 0%   100%; }
+    100% { background-position: 0%   0%;   }
+  }
+
+  /* ── Ticker / Marquee ──────────────────────────── */
+  @keyframes ticker {
+    0%   { transform: translateX(0);    }
+    100% { transform: translateX(-50%); }
+  }
+
+  @keyframes marquee-ltr {
+    0%   { transform: translateX(-50%); }
+    100% { transform: translateX(0);    }
+  }
+
+  /* ── Text Effects ───────────────────────────────── */
+  @keyframes typewriter {
+    from { width: 0; }
+    to   { width: 100%; }
+  }
+
+  @keyframes cursor-blink {
+    0%, 100% { opacity: 1; }
+    50%       { opacity: 0; }
+  }
+
+  /* ── Progress / Loading Bar ─────────────────────── */
+  @keyframes progress-indeterminate {
+    0%   { left: -35%; right: 100%; }
+    60%  { left: 100%; right: -90%; }
+    100% { left: 100%; right: -90%; }
+  }
+
+  @keyframes progress-indeterminate-short {
+    0%   { left: -200%; right: 100%; }
+    60%  { left: 107%;  right: -8%;  }
+    100% { left: 107%;  right: -8%;  }
+  }
+
+  /* ── Ripple ─────────────────────────────────────── */
+  @keyframes ripple-expand {
+    0%   { transform: scale(0); opacity: 0.6; }
+    100% { transform: scale(1); opacity: 0;   }
+  }
+
+  /* ── Tooltip / Popover ──────────────────────────── */
+  @keyframes tooltip-appear {
+    from { opacity: 0; transform: scale(0.9) translateY(4px); }
+    to   { opacity: 1; transform: scale(1)   translateY(0);   }
+  }
+
+  /* ── Confetti ──────────────────────────────────── */
+  @keyframes confetti-fall {
+    0%   { transform: translateY(-20px) rotate(0deg);   opacity: 1; }
+    100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+  }
+
+  /* ── Glow Pulse ────────────────────────────────── */
+  @keyframes glow-pulse {
+    0%, 100% { box-shadow: 0 0 10px rgba(255, 107, 157, 0.3); }
+    50%       { box-shadow: 0 0 30px rgba(255, 107, 157, 0.7); }
+  }
+
+  /* ── Draw SVG path ────────────────────────────── */
+  @keyframes draw-path {
+    from { stroke-dashoffset: 1000; opacity: 0; }
+    to   { stroke-dashoffset: 0;    opacity: 1; }
+  }
+
+  /* ── Accordion ────────────────────────────────── */
+  @keyframes accordion-down {
+    from { height: 0; opacity: 0; }
+    to   { height: var(--radix-accordion-content-height); opacity: 1; }
+  }
+
+  @keyframes accordion-up {
+    from { height: var(--radix-accordion-content-height); opacity: 1; }
+    to   { height: 0; opacity: 0; }
+  }
+
+  /* ── Stars Rating ─────────────────────────────── */
+  @keyframes star-pop {
+    0%   { transform: scale(0) rotate(-20deg); opacity: 0; }
+    70%  { transform: scale(1.3) rotate(5deg); opacity: 1; }
+    100% { transform: scale(1) rotate(0deg);   opacity: 1; }
+  }
+}
+
+/* ────────────────────────────────────────────────────────────
+   6. UTILITY CLASSES
+   Supplement Tailwind with brand-specific utilities.
+   ─────────────────────────────────────────────────────────── */
+@layer utilities {
+
+  /* ── Gradient Text ──────────────────────────────── */
+  .gradient-text {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    /* Force GPU layer for smooth rendering */
+    transform: translateZ(0);
+  }
+
+  .gradient-text-yellow {
+    background: var(--gradient-yellow-orange);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .gradient-text-green {
+    background: var(--gradient-green-blue);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* ── Glassmorphism ──────────────────────────────── */
+  .glass {
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+  }
+
+  .glass-pink {
+    background: rgba(255, 107, 157, 0.08);
+    backdrop-filter: blur(16px) saturate(180%);
+    -webkit-backdrop-filter: blur(16px) saturate(180%);
+    border: 1px solid rgba(255, 107, 157, 0.15);
+  }
+
+  .glass-dark {
+    background: rgba(26, 26, 46, 0.8);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  /* ── Gradient Backgrounds ───────────────────────── */
+  .bg-gradient-primary {
+    background: var(--gradient-primary);
+  }
+
+  .bg-gradient-soft {
+    background: var(--color-bg-soft);
+  }
+
+  .bg-gradient-animated {
+    background: linear-gradient(
+      -45deg,
+      #FF6B9D,
+      #6C5CE7,
+      #00D2A0,
+      #FECA57
+    );
+    background-size: 400% 400%;
+    animation: gradient-xy 8s ease infinite;
+  }
+
+  /* ── Scrollbar Hide ─────────────────────────────── */
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* ── Scrollbar Styled ─────────────────────────────── */
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-primary) transparent;
+  }
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 4px;
+    height: 4px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background: var(--color-primary);
+    border-radius: var(--radius-full);
+  }
+
+  /* ── Animation Utilities ────────────────────────── */
+  .animate-float {
+    animation: float 3s ease-in-out infinite;
+  }
+
+  .animate-float-slow {
+    animation: float 5s ease-in-out infinite;
+  }
+
+  .animate-float-fast {
+    animation: float 2s ease-in-out infinite;
+  }
+
+  .animate-float-sway {
+    animation: floatSway 4s ease-in-out infinite;
+  }
+
+  .animate-spin-slow {
+    animation: spinSlow 8s linear infinite;
+  }
+
+  .animate-pulse-soft {
+    animation: pulse-soft 2s ease-in-out infinite;
+  }
+
+  .animate-heartbeat {
+    animation: heartbeat 1.4s ease-in-out infinite;
+  }
+
+  .animate-wiggle {
+    animation: wiggle 0.5s ease-in-out;
+  }
+
+  .animate-shake {
+    animation: shake 0.5s ease-in-out;
+  }
+
+  .animate-bounce-in {
+    animation: bounceIn 0.6s var(--ease-bounce) forwards;
+  }
+
+  .animate-rubber-band {
+    animation: rubberBand 0.8s ease forwards;
+  }
+
+  .animate-gradient {
+    background-size: 200% 200%;
+    animation: gradient-xy 6s ease infinite;
+  }
+
+  .animate-ticker {
+    animation: ticker 20s linear infinite;
+  }
+
+  .animate-glow-pulse {
+    animation: glow-pulse 2s ease-in-out infinite;
+  }
+
+  /* Stagger animation delay helpers */
+  .stagger-1  { animation-delay: 50ms;  }
+  .stagger-2  { animation-delay: 100ms; }
+  .stagger-3  { animation-delay: 150ms; }
+  .stagger-4  { animation-delay: 200ms; }
+  .stagger-5  { animation-delay: 250ms; }
+  .stagger-6  { animation-delay: 300ms; }
+  .stagger-7  { animation-delay: 350ms; }
+  .stagger-8  { animation-delay: 400ms; }
+  .stagger-9  { animation-delay: 450ms; }
+  .stagger-10 { animation-delay: 500ms; }
+
+  /* ── GPU Acceleration ───────────────────────────── */
+  .gpu {
+    will-change: transform;
+    transform: translateZ(0);
+    backface-visibility: hidden;
+  }
+
+  .gpu-opacity {
+    will-change: opacity;
+    transform: translateZ(0);
+  }
+
+  /* ── Text Utilities ─────────────────────────────── */
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .text-pretty {
+    text-wrap: pretty;
+  }
+
+  .font-heading {
+    font-family: var(--font-heading) !important;
+  }
+
+  .font-body {
+    font-family: var(--font-body) !important;
+  }
+
+  /* ── Layout Utilities ───────────────────────────── */
+  .section-py {
+    padding-top: var(--section-py);
+    padding-bottom: var(--section-py);
+  }
+
+  .section-px {
+    padding-left: var(--section-px);
+    padding-right: var(--section-px);
+  }
+
+  .container-bb {
+    width: 100%;
+    max-width: var(--container-xl);
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: clamp(16px, 4vw, 48px);
+    padding-right: clamp(16px, 4vw, 48px);
+  }
+
+  /* ── Card Utilities ─────────────────────────────── */
+  .card {
+    background: var(--color-bg-card);
+    border-radius: var(--card-radius);
+    box-shadow: var(--card-shadow);
+    transition: box-shadow var(--transition-normal),
+                transform var(--transition-normal);
+  }
+
+  .card:hover {
+    box-shadow: var(--card-shadow-hover);
+    transform: translateY(-2px);
+  }
+
+  /* ── Interaction Utilities ──────────────────────── */
+  .no-select {
+    -webkit-user-select: none;
+    user-select: none;
+  }
+
+  .pointer-none {
+    pointer-events: none;
+  }
+
+  .pointer-auto {
+    pointer-events: auto;
+  }
+
+  /* ── Truncation ─────────────────────────────────── */
+  .truncate-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .truncate-3 {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  /* ── Shadow Utilities ───────────────────────────── */
+  .shadow-pink {
+    box-shadow: var(--shadow-pink);
+  }
+
+  .shadow-pink-lg {
+    box-shadow: var(--shadow-pink-lg);
+  }
+
+  .shadow-purple {
+    box-shadow: var(--shadow-purple);
+  }
+
+  /* ── Border Radius Tokens ─────────────────────────── */
+  .rounded-bb-sm  { border-radius: var(--radius-sm); }
+  .rounded-bb-md  { border-radius: var(--radius-md); }
+  .rounded-bb-lg  { border-radius: var(--radius-lg); }
+  .rounded-bb-xl  { border-radius: var(--radius-xl); }
+  .rounded-bb-2xl { border-radius: var(--radius-2xl); }
+  .rounded-bb-3xl { border-radius: var(--radius-3xl); }
+}
+
+/* ────────────────────────────────────────────────────────────
+   7. COMPONENT GLOBAL OVERRIDES
+   Third-party library resets and global component styles.
+   ─────────────────────────────────────────────────────────── */
+
+/* ── Custom Scrollbar (Branded) ─────────────────────────── */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-bg-secondary);
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(
+    180deg,
+    var(--color-primary)   0%,
+    var(--color-secondary) 100%
+  );
+  border-radius: var(--radius-full);
+  border: 2px solid var(--color-bg-secondary);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-primary);
+}
+::-webkit-scrollbar-corner {
+  background: var(--color-bg-secondary);
+}
+/* Firefox */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-primary) var(--color-bg-secondary);
+}
+
+/* ── Skeleton Component ─────────────────────────────────── */
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  background: var(--color-bg-tertiary);
+  border-radius: var(--radius-sm);
+  /* Prevent content FOUC */
+  color: transparent !important;
+}
+.skeleton * {
+  visibility: hidden;
+}
+.skeleton::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.6) 50%,
+    transparent 100%
+  );
+  animation: shimmer 1.5s ease-in-out infinite;
+  transform: translateX(-100%);
+}
+
+/* ── Swiper.js Overrides ────────────────────────────────── */
+.swiper {
+  width: 100%;
+  height: 100%;
+  /* Ensure Swiper can overflow its container for 3D effects */
+  overflow: visible !important;
+  padding-bottom: 40px; /* Space for pagination dots */
+}
+
+.swiper-wrapper {
+  align-items: center;
+}
+
+/* Custom Swiper Pagination Bullets */
+.swiper-pagination-bullet {
+  width: 8px !important;
+  height: 8px !important;
+  background: var(--color-primary) !important;
+  opacity: 0.3 !important;
+  transition: all 0.3s var(--ease-smooth) !important;
+}
+
+.swiper-pagination-bullet-active {
+  opacity: 1 !important;
+  width: 24px !important;
+  border-radius: var(--radius-full) !important;
+  background: var(--gradient-primary) !important;
+}
+
+/* Custom Swiper Navigation Arrows */
+.swiper-button-prev,
+.swiper-button-next {
+  width: 44px !important;
+  height: 44px !important;
+  background: white !important;
+  border-radius: 50% !important;
+  box-shadow: var(--shadow-md) !important;
+  color: var(--color-primary) !important;
+  transition: all 0.3s var(--ease-smooth) !important;
+}
+
+.swiper-button-prev::after,
+.swiper-button-next::after {
+  font-size: 1rem !important;
+  font-weight: 700 !important;
+}
+
+.swiper-button-prev:hover,
+.swiper-button-next:hover {
+  background: var(--color-primary) !important;
+  color: white !important;
+  box-shadow: var(--shadow-pink) !important;
+  transform: scale(1.05) !important;
+}
+
+.swiper-button-disabled {
+  opacity: 0.3 !important;
+  pointer-events: none !important;
+}
+
+/* ── Lenis Smooth Scroll ────────────────────────────────── */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-scrolling iframe {
+  pointer-events: none;
+}
+
+/* ── Framer Motion Layout Animation Fix ─────────────────── */
+/* Prevent layout shifts during Framer Motion layout animations */
+[data-framer-component-type] {
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Next.js Image Optimization ─────────────────────────── */
+/* Prevent layout shift from Next.js images */
+span[data-image-container] {
+  display: block !important;
+}
+
+/* ── React Select / Custom Dropdowns ───────────────────── */
+/* Override default browser select styles */
+select {
+  -webkit-appearance: none;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%236b7280' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  padding-right: 36px;
+}
+
+/* ────────────────────────────────────────────────────────────
+   8. ACCESSIBILITY STYLES
+   ─────────────────────────────────────────────────────────── */
+@layer base {
+
+  /* ── Focus Styles ───────────────────────────────── */
+  /* Remove default outline */
+  *:focus {
+    outline: none;
+  }
+
+  /* Visible focus for keyboard navigation only */
+  *:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 3px;
+    border-radius: var(--radius-xs);
+  }
+
+  /* ── Text Selection ─────────────────────────────── */
+  ::selection {
+    background-color: rgba(255, 107, 157, 0.2);
+    color: var(--color-text-primary);
+    text-shadow: none;
+  }
+
+  ::-moz-selection {
+    background-color: rgba(255, 107, 157, 0.2);
+    color: var(--color-text-primary);
+  }
+
+  /* ── Screen Reader Only ─────────────────────────── */
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  /* Become visible when focused */
+  .sr-only.focusable:focus,
+  .focus\:not-sr-only:focus {
+    position: fixed;
+    width: auto;
+    height: auto;
+    padding: initial;
+    margin: initial;
+    overflow: visible;
+    clip: auto;
+    white-space: normal;
+  }
+
+  /* ── High Contrast Mode ─────────────────────────── */
+  @media (prefers-contrast: high) {
+    :root {
+      --color-primary:       #c50060;
+      --color-secondary:     #4527a0;
+      --color-border:        #000000;
+      --color-text-primary:  #000000;
+      --color-bg-primary:    #ffffff;
+    }
+
+    .gradient-text {
+      -webkit-text-fill-color: var(--color-primary);
+      background: none;
+    }
+  }
+
+  /* ── Forced Colors (Windows High Contrast) ────── */
+  @media (forced-colors: active) {
+    .gradient-text {
+      -webkit-text-fill-color: ButtonText;
+      background: none;
+    }
+
+    .glass {
+      background: Window;
+      border: 1px solid ButtonText;
+    }
+  }
+}
+
+/* ────────────────────────────────────────────────────────────
+   9. REDUCED MOTION
+   Must override ALL animations and transitions.
+   Do NOT nest inside @layer to ensure highest specificity.
+   ─────────────────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  /*
+   * The nuclear option: collapse all animation durations to near-zero.
+   * This ensures NO animation plays for users who opt out.
+   * Framer Motion and GSAP check window.matchMedia themselves and
+   * should also disable their animations. CSS is a safety net.
+   */
+  *,
+  *::before,
+  *::after {
+    animation-duration:        0.01ms !important;
+    animation-iteration-count: 1      !important;
+    transition-duration:       0.01ms !important;
+    transition-delay:          0ms    !important;
+    scroll-behavior:           auto   !important;
+  }
+
+  /* Re-enable transforms that are needed for layout (not animation) */
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+
+  /* Stop animated backgrounds */
+  .animate-gradient,
+  .bg-gradient-animated,
+  .animate-ticker,
+  .animate-float,
+  .animate-float-slow,
+  .animate-float-fast,
+  .animate-float-sway,
+  .animate-spin-slow,
+  .animate-pulse-soft,
+  .animate-heartbeat,
+  .animate-wiggle,
+  .animate-shake,
+  .animate-bounce-in,
+  .animate-rubber-band,
+  .animate-glow-pulse {
+    animation: none !important;
+  }
+
+  /* Stop Swiper autoplay effects */
+  .swiper-pagination-bullet,
+  .swiper-button-prev,
+  .swiper-button-next {
+    transition: none !important;
+  }
+}
+
+/* ────────────────────────────────────────────────────────────
+   10. PRINT STYLES
+   ─────────────────────────────────────────────────────────── */
+@media print {
+  /* Hide non-essential UI */
+  header,
+  footer,
+  nav,
+  .no-print,
+  [data-cursor],
+  .custom-cursor,
+  .back-to-top,
+  .toast-container {
+    display: none !important;
+  }
+
+  /* Reset backgrounds for printing */
+  body {
+    background: white;
+    color: black;
+    font-size: 12pt;
+    line-height: 1.5;
+  }
+
+  /* Show full URLs after links */
+  a[href]::after {
+    content: ' (' attr(href) ')';
+    font-size: 0.8em;
+    color: #666;
+  }
+
+  /* Avoid page breaks inside cards */
+  .card,
+  article {
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  /* Expand collapsed content */
+  .accordion-content {
+    display: block !important;
+    height: auto !important;
+  }
+
+  /* Force single column */
+  .grid,
+  .flex {
+    display: block !important;
+  }
 }

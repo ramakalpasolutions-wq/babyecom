@@ -1,0 +1,319 @@
+/* Dropdown.module.css */
+
+.dropdown {
+  position: relative;
+  width: 100%;
+}
+
+.dropdown.disabled {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+/* ─── Label ─── */
+.label {
+  display: block;
+  margin-bottom: 6px;
+  font-family: var(--font-body, 'Poppins', sans-serif);
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-primary, #1a1a2e);
+}
+
+.required {
+  color: var(--error, #ff6b6b);
+  margin-left: 2px;
+}
+
+/* ─── Trigger ─── */
+.trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 10px 14px;
+  font-family: var(--font-body, 'Poppins', sans-serif);
+  font-size: 0.938rem;
+  color: var(--text-primary, #1a1a2e);
+  background: white;
+  border: 2px solid var(--border-color, #e5e7eb);
+  border-radius: var(--radius-md, 10px);
+  cursor: pointer;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  text-align: left;
+  gap: 8px;
+}
+
+.trigger:hover {
+  border-color: var(--border-hover, #d1d5db);
+}
+
+.trigger:focus-visible,
+.open .trigger {
+  outline: none;
+  border-color: var(--primary, #ff6b9d);
+  box-shadow: 0 0 0 3px rgba(255, 107, 157, 0.15);
+}
+
+.error .trigger {
+  border-color: var(--error, #ff6b6b);
+}
+
+.error .trigger:focus-visible {
+  box-shadow: 0 0 0 3px rgba(255, 107, 107, 0.15);
+}
+
+/* Trigger content */
+.triggerValue {
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.placeholder {
+  color: var(--text-tertiary, #9ca3af);
+}
+
+.triggerIcons {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.clearBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  color: var(--text-tertiary, #9ca3af);
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.clearBtn:hover {
+  background: var(--bg-secondary, #f3f4f6);
+  color: var(--text-primary, #1a1a2e);
+}
+
+.chevron {
+  display: flex;
+  align-items: center;
+  color: var(--text-tertiary, #9ca3af);
+  font-size: 1.1rem;
+}
+
+/* ─── Variant styles ─── */
+.outlined .trigger {
+  background: transparent;
+}
+
+.filled .trigger {
+  background: var(--bg-secondary, #f3f4f6);
+  border-color: transparent;
+}
+
+.filled .trigger:hover,
+.filled.open .trigger {
+  background: var(--bg-secondary, #f3f4f6);
+  border-color: var(--primary, #ff6b9d);
+}
+
+/* ─── Size variants ─── */
+.sm .trigger {
+  padding: 6px 10px;
+  font-size: 0.813rem;
+  border-radius: var(--radius-sm, 8px);
+}
+
+.lg .trigger {
+  padding: 14px 18px;
+  font-size: 1rem;
+  border-radius: var(--radius-md, 10px);
+}
+
+/* ─── Menu ─── */
+.menu {
+  position: absolute;
+  left: 0;
+  right: 0;
+  background: white;
+  border: 1px solid var(--border-color, #e5e7eb);
+  border-radius: var(--radius-md, 10px);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.12);
+  z-index: 100;
+  overflow: hidden;
+  transform-origin: top center;
+}
+
+.menu.down {
+  top: calc(100% + 6px);
+}
+
+.menu.up {
+  bottom: calc(100% + 6px);
+  transform-origin: bottom center;
+}
+
+/* ─── Search ─── */
+.searchContainer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--border-color, #e5e7eb);
+}
+
+.searchIcon {
+  color: var(--text-tertiary, #9ca3af);
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+
+.searchInput {
+  flex: 1;
+  border: none;
+  outline: none;
+  font-family: var(--font-body, 'Poppins', sans-serif);
+  font-size: 0.875rem;
+  color: var(--text-primary, #1a1a2e);
+  background: none;
+}
+
+.searchInput::placeholder {
+  color: var(--text-tertiary, #9ca3af);
+}
+
+/* ─── Options list ─── */
+.optionList {
+  list-style: none;
+  margin: 0;
+  padding: 4px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-color, #e5e7eb) transparent;
+}
+
+.optionList::-webkit-scrollbar {
+  width: 6px;
+}
+
+.optionList::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.optionList::-webkit-scrollbar-thumb {
+  background: var(--border-color, #e5e7eb);
+  border-radius: 3px;
+}
+
+/* ─── Option ─── */
+.option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  font-family: var(--font-body, 'Poppins', sans-serif);
+  font-size: 0.875rem;
+  color: var(--text-primary, #1a1a2e);
+  cursor: pointer;
+  border-radius: var(--radius-sm, 6px);
+  transition: background-color 0.15s ease;
+  user-select: none;
+}
+
+.option:hover,
+.optionHighlighted {
+  background: var(--bg-soft, #fff8fa);
+}
+
+.optionSelected {
+  color: var(--primary, #ff6b9d);
+  font-weight: 500;
+}
+
+.optionSelected:hover,
+.optionSelected.optionHighlighted {
+  background: rgba(255, 107, 157, 0.08);
+}
+
+.optionDisabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.optionDisabled:hover {
+  background: transparent;
+}
+
+/* Checkbox for multi-select */
+.checkbox {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--border-color, #d1d5db);
+  border-radius: 4px;
+  font-size: 0.75rem;
+  color: white;
+  flex-shrink: 0;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.checkboxChecked {
+  background: var(--primary, #ff6b9d);
+  border-color: var(--primary, #ff6b9d);
+}
+
+.optionLabel {
+  flex: 1;
+  min-width: 0;
+}
+
+.optionDescription {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--text-tertiary, #9ca3af);
+  margin-top: 2px;
+}
+
+.checkIcon {
+  color: var(--primary, #ff6b9d);
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+
+/* Empty message */
+.emptyMessage {
+  padding: 20px;
+  text-align: center;
+  color: var(--text-tertiary, #9ca3af);
+  font-size: 0.875rem;
+}
+
+/* ─── Helper text ─── */
+.helperText {
+  display: block;
+  margin-top: 4px;
+  font-family: var(--font-body, 'Poppins', sans-serif);
+  font-size: 0.75rem;
+  color: var(--text-tertiary, #9ca3af);
+}
+
+.errorText {
+  color: var(--error, #ff6b6b);
+}
+
+/* ─── Reduced motion ─── */
+@media (prefers-reduced-motion: reduce) {
+  .trigger,
+  .option,
+  .clearBtn {
+    transition: none;
+  }
+}

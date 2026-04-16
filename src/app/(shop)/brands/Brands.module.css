@@ -1,0 +1,697 @@
+/* src/app/(shop)/brands/Brands.module.css */
+
+/* ============================================================
+   BRANDS PAGE STYLES
+   ============================================================ */
+
+/* ---- Page Header ---- */
+.brandsPage {
+  min-height: 100vh;
+  background: #f8f9fa;
+}
+
+.pageHeader {
+  background: linear-gradient(135deg, #fff8fa 0%, #f0e6ff 100%);
+  border-bottom: 1px solid rgba(255, 107, 157, 0.1);
+  padding: 2rem 0 3rem;
+}
+
+.headerContent {
+  margin-top: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.pageTitle {
+  font-family: 'Fredoka', sans-serif;
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 700;
+  color: #333;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.titleIcon {
+  color: #feca57;
+  width: 36px;
+  height: 36px;
+}
+
+.pageSubtitle {
+  font-family: 'Poppins', sans-serif;
+  color: #666;
+  font-size: 1rem;
+}
+
+.statsRow {
+  display: flex;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.statBox {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: white;
+  padding: 1rem 1.5rem;
+  border-radius: 16px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+  min-width: 100px;
+}
+
+.statNum {
+  font-family: 'Fredoka', sans-serif;
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #ff6b9d;
+  line-height: 1;
+}
+
+.statLabel {
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.75rem;
+  color: #888;
+  margin-top: 0.25rem;
+}
+
+/* ---- Featured Brands ---- */
+.featuredSection {
+  padding: 3rem 0;
+  background: white;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.sectionTitle {
+  font-family: 'Fredoka', sans-serif;
+  font-size: 1.75rem;
+  color: #333;
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.featuredGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+.featuredCard {
+  position: relative;
+  border-radius: 24px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 2rem 1.5rem 1.5rem;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+.featuredCard:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 60px rgba(255, 107, 157, 0.2);
+}
+
+.featuredBg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.premiumBadge {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  background: linear-gradient(135deg, #feca57, #ff9f43);
+  color: white;
+  padding: 0.25rem 0.75rem;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  z-index: 2;
+}
+
+.featuredLogoWrap {
+  position: relative;
+  z-index: 2;
+  background: white;
+  border-radius: 16px;
+  padding: 1rem 1.5rem;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+  width: 180px;
+  height: 90px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1rem;
+}
+
+.featuredLogo {
+  filter: grayscale(0.1);
+  transition: filter 0.3s ease;
+}
+
+.featuredCard:hover .featuredLogo {
+  filter: none;
+}
+
+.featuredInfo {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  width: 100%;
+}
+
+.featuredName {
+  font-family: 'Fredoka', sans-serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #333;
+  margin-bottom: 0.25rem;
+}
+
+.featuredTagline {
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.8rem;
+  color: #888;
+  margin-bottom: 0.75rem;
+}
+
+.featuredStats {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.statChip {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  background: rgba(255, 107, 157, 0.1);
+  color: #ff6b9d;
+  padding: 0.25rem 0.625rem;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.featuredOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255, 107, 157, 0.9), rgba(108, 92, 231, 0.9));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  border-radius: 24px;
+  z-index: 3;
+}
+
+.featuredCard:hover .featuredOverlay {
+  opacity: 1;
+}
+
+.shopNow {
+  color: white;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+/* ---- Search & Filter ---- */
+.searchFilterSection {
+  background: white;
+  padding: 1.5rem 0;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+  position: sticky;
+  top: 80px;
+  z-index: 10;
+}
+
+.searchFilterBar {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
+
+.searchBox {
+  position: relative;
+  flex: 1;
+  min-width: 200px;
+  max-width: 320px;
+}
+
+.searchIcon {
+  position: absolute;
+  left: 0.875rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #aaa;
+  width: 18px;
+  height: 18px;
+}
+
+.searchInput {
+  width: 100%;
+  padding: 0.625rem 2.5rem 0.625rem 2.75rem;
+  border: 2px solid #e9ecef;
+  border-radius: 12px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.875rem;
+  outline: none;
+  transition: border-color 0.2s ease;
+  background: #f8f9fa;
+}
+
+.searchInput:focus {
+  border-color: #ff6b9d;
+  background: white;
+}
+
+.clearSearch {
+  position: absolute;
+  right: 0.75rem;
+  top: 50%;
+  transform: translateY(-50%);
+  background: #ddd;
+  border: none;
+  border-radius: 50%;
+  width: 20px;
+  height: 20px;
+  font-size: 1rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #666;
+  line-height: 1;
+}
+
+.categoryFilters {
+  display: flex;
+  gap: 0.5rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+  flex: 1;
+}
+
+.categoryFilters::-webkit-scrollbar {
+  display: none;
+}
+
+.categoryFilterBtn {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.5rem 0.875rem;
+  border: 2px solid #e9ecef;
+  border-radius: 10px;
+  background: white;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: #666;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+}
+
+.categoryFilterBtn.activeFilter,
+.categoryFilterBtn:hover {
+  border-color: #ff6b9d;
+  background: rgba(255, 107, 157, 0.08);
+  color: #ff6b9d;
+}
+
+.viewModeToggle {
+  display: flex;
+  border: 2px solid #e9ecef;
+  border-radius: 10px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.viewModeBtn {
+  padding: 0.5rem 0.75rem;
+  background: white;
+  border: none;
+  color: #999;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+}
+
+.viewModeBtn.activeMode {
+  background: #ff6b9d;
+  color: white;
+}
+
+/* Alphabet Filter */
+.alphabetFilter {
+  display: flex;
+  gap: 0.35rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-bottom: 0.25rem;
+}
+
+.alphabetFilter::-webkit-scrollbar {
+  display: none;
+}
+
+.alphaBtn {
+  min-width: 36px;
+  height: 36px;
+  border: 1px solid #e9ecef;
+  border-radius: 8px;
+  background: white;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #555;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+
+.alphaBtn.activeAlpha,
+.alphaBtn:hover {
+  background: #ff6b9d;
+  border-color: #ff6b9d;
+  color: white;
+}
+
+/* ---- Brands Listing ---- */
+.brandsListing {
+  padding: 2rem 0 4rem;
+}
+
+.resultsBar {
+  margin-bottom: 1.5rem;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.875rem;
+  color: #888;
+}
+
+/* Letter Groups */
+.letterGroup {
+  margin-bottom: 2.5rem;
+  scroll-margin-top: 200px;
+}
+
+.letterHeader {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.letterLabel {
+  font-family: 'Fredoka', sans-serif;
+  font-size: 2rem;
+  font-weight: 700;
+  color: #ff6b9d;
+  min-width: 48px;
+  line-height: 1;
+}
+
+.letterDivider {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(to right, #ff6b9d30, transparent);
+}
+
+.letterCount {
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.75rem;
+  color: #aaa;
+}
+
+/* Grid View */
+.brandsGridView {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 1rem;
+}
+
+/* List View */
+.brandsListView {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+/* ---- Brand Grid Card ---- */
+.brandGridCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: white;
+  border-radius: 20px;
+  overflow: hidden;
+  padding: 1.5rem 1rem;
+  text-decoration: none;
+  transition: box-shadow 0.3s ease;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+  position: relative;
+  cursor: pointer;
+}
+
+.logoArea {
+  width: 120px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1rem;
+}
+
+.brandLogo {
+  filter: grayscale(1) opacity(0.7);
+  transition: filter 0.3s ease, transform 0.3s ease;
+}
+
+.brandLogo.colored,
+.brandGridCard:hover .brandLogo {
+  filter: none;
+}
+
+.brandCardInfo {
+  text-align: center;
+}
+
+.brandCardName {
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 0.25rem;
+}
+
+.verifiedBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  color: #00d2a0;
+  font-size: 0.75rem;
+  margin-bottom: 0.25rem;
+}
+
+.brandCardCount {
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.75rem;
+  color: #aaa;
+}
+
+.cardHoverEffect {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(to top, rgba(255, 107, 157, 0.9), transparent);
+  padding: 1rem;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  color: white;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+/* ---- Brand List Card ---- */
+.brandListCard {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  background: white;
+  border-radius: 16px;
+  padding: 1.25rem 1.5rem;
+  text-decoration: none;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+  transition: box-shadow 0.3s ease, transform 0.2s ease;
+}
+
+.brandListCard:hover {
+  box-shadow: 0 8px 30px rgba(255, 107, 157, 0.15);
+  transform: translateX(4px);
+}
+
+.listLogoWrap {
+  width: 120px;
+  height: 60px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f8f9fa;
+  border-radius: 12px;
+  padding: 0.5rem;
+}
+
+.listInfo {
+  flex: 1;
+}
+
+.listHeader {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.25rem;
+}
+
+.brandName {
+  font-family: 'Poppins', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #333;
+}
+
+.verifiedIcon {
+  color: #00d2a0;
+  width: 18px;
+  height: 18px;
+}
+
+.brandDesc {
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.8rem;
+  color: #888;
+  margin-bottom: 0.5rem;
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.brandMeta {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.categoryTag {
+  background: #f0f0f0;
+  color: #666;
+  padding: 0.15rem 0.5rem;
+  border-radius: 20px;
+  font-size: 0.7rem;
+  font-weight: 500;
+  text-transform: capitalize;
+}
+
+.listActions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+.productCount {
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #6c5ce7;
+}
+
+.exploreLink {
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #ff6b9d;
+}
+
+/* ---- No Results ---- */
+.noResults {
+  text-align: center;
+  padding: 4rem 2rem;
+  background: white;
+  border-radius: 24px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+}
+
+.noResultsIcon {
+  font-size: 4rem;
+  margin-bottom: 1rem;
+}
+
+.noResults h3 {
+  font-family: 'Fredoka', sans-serif;
+  font-size: 1.5rem;
+  color: #333;
+  margin-bottom: 0.5rem;
+}
+
+.noResults p {
+  font-family: 'Poppins', sans-serif;
+  color: #888;
+  margin-bottom: 1.5rem;
+}
+
+.resetBtn {
+  padding: 0.75rem 2rem;
+  background: linear-gradient(135deg, #ff6b9d 0%, #6c5ce7 100%);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 768px) {
+  .featuredGrid {
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  }
+
+  .searchFilterBar {
+    flex-wrap: wrap;
+  }
+
+  .searchBox {
+    max-width: 100%;
+    flex: none;
+    width: 100%;
+  }
+
+  .brandsGridView {
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  }
+}

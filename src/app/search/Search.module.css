@@ -1,0 +1,710 @@
+/* src/app/search/Search.module.css */
+
+/* ============================================================
+   SEARCH PAGE STYLES
+   ============================================================ */
+
+.searchPage {
+  min-height: 100vh;
+  background: #f8f9fa;
+}
+
+/* ---- Search Header ---- */
+.searchHeader {
+  background: linear-gradient(135deg, #fff8fa 0%, #f0e6ff 100%);
+  padding: 2rem 0 2.5rem;
+  border-bottom: 1px solid rgba(255, 107, 157, 0.1);
+}
+
+.searchHeaderContent {
+  margin-top: 1rem;
+}
+
+.searchTitle {
+  font-family: 'Fredoka', sans-serif;
+  font-size: clamp(1.5rem, 3vw, 2.25rem);
+  color: #333;
+  margin-bottom: 1.25rem;
+}
+
+.queryHighlight {
+  color: #ff6b9d;
+}
+
+.resultCount {
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.9rem;
+  color: #888;
+  margin-top: 0.75rem;
+}
+
+/* ---- Search Bar ---- */
+.searchBarWrapper {
+  position: relative;
+  max-width: 720px;
+}
+
+.searchForm {
+  width: 100%;
+}
+
+.searchInputWrap {
+  display: flex;
+  align-items: center;
+  background: white;
+  border: 2px solid #e9ecef;
+  border-radius: 16px;
+  overflow: hidden;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.searchInputWrap.focused {
+  border-color: #ff6b9d;
+  box-shadow: 0 0 0 4px rgba(255, 107, 157, 0.1);
+}
+
+.searchBarIcon {
+  margin: 0 0.875rem;
+  color: #aaa;
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+.searchBarInput {
+  flex: 1;
+  padding: 0.875rem 0;
+  border: none;
+  outline: none;
+  font-family: 'Poppins', sans-serif;
+  font-size: 1rem;
+  color: #333;
+  background: transparent;
+}
+
+.searchBarInput::placeholder {
+  color: #bbb;
+}
+
+.clearBtn {
+  padding: 0.5rem;
+  background: #f0f0f0;
+  border: none;
+  border-radius: 50%;
+  color: #888;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 0.5rem;
+  transition: background 0.2s ease;
+}
+
+.clearBtn:hover {
+  background: #e0e0e0;
+}
+
+.searchSubmitBtn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.875rem 1.5rem;
+  background: linear-gradient(135deg, #ff6b9d 0%, #6c5ce7 100%);
+  color: white;
+  border: none;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+  flex-shrink: 0;
+}
+
+.searchSubmitBtn:hover {
+  opacity: 0.9;
+}
+
+/* Suggestions Dropdown */
+.suggestionsDropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  right: 0;
+  background: white;
+  border: 1px solid #e9ecef;
+  border-radius: 16px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+  z-index: 50;
+  overflow: hidden;
+}
+
+.suggestionHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.875rem 1rem;
+  background: #f8f9fa;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #888;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.suggestionHeader span {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.suggestionIcon {
+  width: 14px;
+  height: 14px;
+}
+
+.clearRecentBtn {
+  background: none;
+  border: none;
+  color: #ff6b9d;
+  font-size: 0.75rem;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.suggestionItem {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.875rem;
+  color: #444;
+  transition: background 0.15s ease;
+}
+
+.suggestionItem:hover {
+  background: rgba(255, 107, 157, 0.05);
+}
+
+.suggestionItemIcon {
+  color: #bbb;
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+/* ---- Empty Search State ---- */
+.emptySearchContainer {
+  padding: 2rem 0;
+}
+
+.popularSearchSection,
+.trendingSection {
+  background: white;
+  border-radius: 24px;
+  padding: 2rem;
+  margin-bottom: 2rem;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+}
+
+.popularTitle,
+.trendingSectionTitle {
+  font-family: 'Fredoka', sans-serif;
+  font-size: 1.5rem;
+  color: #333;
+  margin-bottom: 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.trendingIcon {
+  color: #ff6b9d;
+  width: 22px;
+  height: 22px;
+}
+
+.sparkleIcon {
+  color: #feca57;
+  width: 22px;
+  height: 22px;
+}
+
+.popularGrid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.popularSearchBtn {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.6rem 1.125rem;
+  background: #f8f9fa;
+  border: 2px solid #e9ecef;
+  border-radius: 30px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.875rem;
+  color: #555;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.popularSearchBtn:hover {
+  border-color: #ff6b9d;
+  background: rgba(255, 107, 157, 0.08);
+  color: #ff6b9d;
+}
+
+.popularSearchIcon {
+  width: 14px;
+  height: 14px;
+}
+
+/* Trending Categories Grid */
+.trendingCategoriesGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 1rem;
+}
+
+.trendingCatBigCard {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  height: 140px;
+  display: block;
+  text-decoration: none;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.trendingCatBigCard:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+}
+
+.trendingCardImage {
+  position: absolute;
+  inset: 0;
+}
+
+.trendingCardOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.7) 0%, transparent 60%);
+}
+
+.trendingCardContent {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 0.875rem;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.trendingCardEmoji {
+  font-size: 1.25rem;
+}
+
+.trendingCardName {
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: white;
+}
+
+/* ---- No Results ---- */
+.noResultsContainer {
+  min-height: 500px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.noResultsContent {
+  text-align: center;
+  max-width: 600px;
+  width: 100%;
+}
+
+.noResultsEmoji {
+  font-size: 5rem;
+  margin-bottom: 1rem;
+  filter: grayscale(0.3);
+}
+
+.noResultsTitle {
+  font-family: 'Fredoka', sans-serif;
+  font-size: 2rem;
+  color: #333;
+  margin-bottom: 0.75rem;
+}
+
+.noResultsSubtitle {
+  font-family: 'Poppins', sans-serif;
+  color: #888;
+  margin-bottom: 2rem;
+}
+
+.didYouMean {
+  background: white;
+  border-radius: 20px;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+  text-align: left;
+}
+
+.didYouMeanTitle,
+.trendingTitle {
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #555;
+  margin-bottom: 0.875rem;
+}
+
+.popularSearchChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.popularChip {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.45rem 0.875rem;
+  background: rgba(255, 107, 157, 0.08);
+  border: 1px solid rgba(255, 107, 157, 0.2);
+  border-radius: 20px;
+  color: #ff6b9d;
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+  font-family: 'Poppins', sans-serif;
+  transition: all 0.2s ease;
+}
+
+.popularChip:hover {
+  background: #ff6b9d;
+  color: white;
+}
+
+.trendIcon {
+  width: 12px;
+  height: 12px;
+}
+
+.trendingCats {
+  background: white;
+  border-radius: 20px;
+  padding: 1.5rem;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+  text-align: left;
+}
+
+.trendingCatsGrid {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.trendingCatCard {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  background: #f8f9fa;
+  border-radius: 12px;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.trendingCatCard:hover {
+  background: rgba(255, 107, 157, 0.08);
+}
+
+.trendingCatEmoji {
+  font-size: 1.25rem;
+}
+
+.trendingCatName {
+  flex: 1;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #333;
+}
+
+.catArrow {
+  color: #aaa;
+  width: 16px;
+  height: 16px;
+}
+
+/* ---- Results Layout ---- */
+.resultsLayout {
+  display: flex;
+  gap: 2rem;
+  align-items: flex-start;
+}
+
+.sidebar {
+  width: 280px;
+  flex-shrink: 0;
+  position: sticky;
+  top: 100px;
+}
+
+@media (max-width: 1024px) {
+  .sidebar {
+    display: none;
+  }
+}
+
+.resultsArea {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Quick Matches */
+.quickMatches {
+  background: white;
+  border-radius: 16px;
+  padding: 1rem 1.25rem;
+  margin-bottom: 1.25rem;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+}
+
+.quickMatchGroup {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.quickMatchLabel {
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #aaa;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.quickMatchChip {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.3rem 0.75rem;
+  background: rgba(108, 92, 231, 0.08);
+  border: 1px solid rgba(108, 92, 231, 0.2);
+  border-radius: 20px;
+  color: #6c5ce7;
+  font-size: 0.8rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.quickMatchChip:hover {
+  background: #6c5ce7;
+  color: white;
+}
+
+/* Toolbar */
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: white;
+  border-radius: 16px;
+  padding: 0.875rem 1.25rem;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.toolbarLeft,
+.toolbarRight {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.filterToggleBtn {
+  display: none;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5rem 0.875rem;
+  background: rgba(255, 107, 157, 0.1);
+  color: #ff6b9d;
+  border: none;
+  border-radius: 10px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+@media (max-width: 1024px) {
+  .filterToggleBtn {
+    display: flex;
+  }
+}
+
+.resultsText {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.875rem;
+  color: #888;
+}
+
+.sparkle {
+  color: #feca57;
+  width: 16px;
+  height: 16px;
+}
+
+.sortSelect {
+  padding: 0.5rem 0.875rem;
+  border: 2px solid #e9ecef;
+  border-radius: 10px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.875rem;
+  color: #444;
+  cursor: pointer;
+  background: white;
+}
+
+.sortSelect:focus {
+  outline: none;
+  border-color: #ff6b9d;
+}
+
+.viewToggle {
+  display: flex;
+  border: 2px solid #e9ecef;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.viewBtn {
+  padding: 0.45rem 0.75rem;
+  background: white;
+  border: none;
+  color: #999;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  font-size: 1rem;
+  transition: all 0.2s ease;
+}
+
+.viewBtn.activeView {
+  background: #ff6b9d;
+  color: white;
+}
+
+/* Searching State */
+.searchingState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 4rem;
+  gap: 1rem;
+}
+
+.searchingSpinner {
+  width: 48px;
+  height: 48px;
+  border: 4px solid rgba(255, 107, 157, 0.2);
+  border-top-color: #ff6b9d;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+.searchingState p {
+  font-family: 'Poppins', sans-serif;
+  color: #888;
+}
+
+/* No Filtered Results */
+.noFilteredResults {
+  text-align: center;
+  padding: 3rem 2rem;
+  background: white;
+  border-radius: 24px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+}
+
+.noFilteredIcon {
+  font-size: 3rem;
+  margin-bottom: 0.875rem;
+}
+
+.noFilteredResults h3 {
+  font-family: 'Fredoka', sans-serif;
+  font-size: 1.25rem;
+  color: #333;
+  margin-bottom: 0.5rem;
+}
+
+.noFilteredResults p {
+  font-family: 'Poppins', sans-serif;
+  color: #888;
+  margin-bottom: 1.25rem;
+}
+
+.clearFiltersBtn {
+  padding: 0.75rem 2rem;
+  background: linear-gradient(135deg, #ff6b9d 0%, #6c5ce7 100%);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 768px) {
+  .searchHeader {
+    padding: 1.5rem 0 2rem;
+  }
+
+  .resultsLayout {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+  }
+
+  .trendingCategoriesGrid {
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  }
+}

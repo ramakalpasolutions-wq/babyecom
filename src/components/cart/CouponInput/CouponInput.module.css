@@ -1,0 +1,213 @@
+/* src/components/cart/CouponInput/CouponInput.module.css */
+
+.wrapper {
+  position: relative;
+  overflow: visible;
+}
+
+.toggleButton {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0.85rem 1rem;
+  background: var(--color-bg-warm);
+  border: 1px dashed var(--color-primary);
+  border-radius: var(--radius-md);
+  color: var(--color-primary);
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.toggleButton:hover {
+  background: rgba(255, 107, 157, 0.08);
+}
+
+.inputArea {
+  overflow: hidden;
+  margin-top: 0.75rem;
+}
+
+.inputGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.inputWrapper {
+  display: flex;
+  gap: 0;
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  transition: border-color 0.3s ease;
+}
+
+.inputWrapper:focus-within {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(255, 107, 157, 0.1);
+}
+
+.inputError {
+  border-color: var(--color-red) !important;
+}
+
+.inputSuccess {
+  border-color: var(--color-green) !important;
+}
+
+.input {
+  flex: 1;
+  padding: 0.75rem 1rem;
+  border: none;
+  outline: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  background: transparent;
+  color: var(--color-text);
+  font-family: var(--font-body);
+}
+
+.input::placeholder {
+  text-transform: none;
+  letter-spacing: normal;
+  font-weight: 400;
+  color: var(--color-text-lighter);
+}
+
+.applyButton {
+  padding: 0.75rem 1.5rem;
+  background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+  color: white;
+  border: none;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  min-width: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.applyButton:hover:not(:disabled) {
+  opacity: 0.9;
+}
+
+.applyButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.spinner {
+  width: 18px;
+  height: 18px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-top-color: white;
+  border-radius: 50%;
+}
+
+.message {
+  font-size: 0.8rem;
+  padding: 0.25rem 0;
+  overflow: hidden;
+}
+
+.successMessage {
+  color: var(--color-green);
+}
+
+.errorMessage {
+  color: var(--color-red);
+}
+
+.appliedCoupon {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.85rem 1rem;
+  background: linear-gradient(135deg, rgba(0, 210, 160, 0.08), rgba(0, 210, 160, 0.04));
+  border: 1px solid rgba(0, 210, 160, 0.3);
+  border-radius: var(--radius-md);
+}
+
+.appliedInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.appliedBadge {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--color-green);
+  font-weight: 700;
+}
+
+.appliedCode {
+  font-size: 0.95rem;
+  letter-spacing: 1px;
+}
+
+.appliedDesc {
+  font-size: 0.8rem;
+  color: var(--color-text-light);
+}
+
+.removeButton {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: white;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  color: var(--color-text-light);
+  transition: all 0.3s ease;
+}
+
+.removeButton:hover {
+  color: var(--color-red);
+  border-color: var(--color-red);
+  background: rgba(255, 107, 107, 0.05);
+}
+
+.availableCoupons {
+  text-align: center;
+}
+
+.hintText {
+  font-size: 0.75rem;
+  color: var(--color-text-lighter);
+}
+
+/* Confetti effect */
+.confettiPiece {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  top: 50%;
+  left: 50%;
+  pointer-events: none;
+  animation: confettiBurst 1s var(--delay, 0s) forwards ease-out;
+  z-index: 10;
+}
+
+@keyframes confettiBurst {
+  0% {
+    transform: translate(0, 0) rotate(0deg) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--x), var(--y)) rotate(var(--r)) scale(0);
+    opacity: 0;
+  }
+}

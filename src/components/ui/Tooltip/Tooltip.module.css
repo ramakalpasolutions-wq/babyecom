@@ -1,0 +1,129 @@
+/* Tooltip.module.css */
+
+.trigger {
+  display: inline-flex;
+  cursor: default;
+}
+
+.tooltip {
+  pointer-events: none;
+  padding: 8px 14px;
+  border-radius: var(--radius-sm, 8px);
+  font-family: var(--font-body, 'Poppins', sans-serif);
+  font-size: 0.813rem;
+  font-weight: 400;
+  line-height: 1.4;
+  white-space: normal;
+  word-wrap: break-word;
+  z-index: 10000;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+}
+
+/* Position transforms */
+.top {
+  transform: translateX(-50%);
+}
+
+.bottom {
+  transform: translateX(-50%);
+}
+
+.left {
+  transform: translateX(-100%) translateY(-50%);
+}
+
+.right {
+  transform: translateY(-50%);
+}
+
+/* Variants */
+.dark {
+  background: #1a1a2e;
+  color: white;
+}
+
+.light {
+  background: white;
+  color: var(--text-primary, #1a1a2e);
+  border: 1px solid var(--border-color, #e5e7eb);
+}
+
+.primary {
+  background: var(--gradient-primary, linear-gradient(135deg, #ff6b9d, #6c5ce7));
+  color: white;
+}
+
+/* Arrow */
+.arrow {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  transform: rotate(45deg);
+}
+
+.dark .arrow {
+  background: #1a1a2e;
+}
+
+.light .arrow {
+  background: white;
+  border: 1px solid var(--border-color, #e5e7eb);
+  border-top: none;
+  border-left: none;
+}
+
+.primary .arrow {
+  background: #b855a0;
+}
+
+/* Arrow positions */
+.arrow_top {
+  bottom: -4px;
+  left: 50%;
+  margin-left: -4px;
+}
+
+.arrow_bottom {
+  top: -4px;
+  left: 50%;
+  margin-left: -4px;
+}
+
+.arrow_left {
+  right: -4px;
+  top: 50%;
+  margin-top: -4px;
+}
+
+.arrow_right {
+  left: -4px;
+  top: 50%;
+  margin-top: -4px;
+}
+
+.light .arrow_top {
+  border-right: 1px solid var(--border-color, #e5e7eb);
+  border-bottom: 1px solid var(--border-color, #e5e7eb);
+  border-top: none;
+  border-left: none;
+}
+
+.light .arrow_bottom {
+  border-left: 1px solid var(--border-color, #e5e7eb);
+  border-top: 1px solid var(--border-color, #e5e7eb);
+  border-bottom: none;
+  border-right: none;
+}
+
+.tooltipContent {
+  position: relative;
+  z-index: 1;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .tooltip {
+    animation: none;
+    transition: none;
+  }
+}

@@ -1,0 +1,22 @@
+/* ProductInfo Styles */
+
+.productInfo {
+  /* Smooth entrance spacing */
+  padding-bottom: 32px;
+}
+
+/* Sticky on desktop */
+@media (min-width: 1024px) {
+  .productInfo {
+    position: sticky;
+    top: 88px;
+    max-height: calc(100vh - 100px);
+    overflow-y: auto;
+    scrollbar-width: none;
+    padding-right: 8px;
+  }
+
+  .productInfo::-webkit-scrollbar {
+    display: none;
+  }
+}

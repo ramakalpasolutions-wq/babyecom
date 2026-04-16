@@ -1,0 +1,34 @@
+/* src/app/(auth)/auth.module.css */
+
+.authLayout {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--color-bg-warm) 0%, var(--color-white) 50%, rgba(108, 92, 231, 0.03) 100%);
+  padding: 2rem 1.5rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.authLayout::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -30%;
+  width: 60%;
+  height: 100%;
+  background: radial-gradient(circle, rgba(255, 107, 157, 0.05), transparent);
+  pointer-events: none;
+}
+
+.authLayout::after {
+  content: '';
+  position: absolute;
+  bottom: -30%;
+  left: -20%;
+  width: 50%;
+  height: 80%;
+  background: radial-gradient(circle, rgba(108, 92, 231, 0.05), transparent);
+  pointer-events: none;
+}

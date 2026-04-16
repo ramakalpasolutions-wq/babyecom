@@ -1,0 +1,123 @@
+/* src/components/checkout/CheckoutSteps/CheckoutSteps.module.css */
+
+.container {
+  padding: 2rem 0;
+  margin-bottom: 2rem;
+}
+
+.steps {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.stepWrapper {
+  display: flex;
+  align-items: flex-start;
+  flex: 1;
+}
+
+.lineWrapper {
+  position: relative;
+  flex: 1;
+  height: 3px;
+  margin-top: 22px;
+  margin-left: -8px;
+  margin-right: -8px;
+}
+
+.lineTrack {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: var(--color-border);
+  border-radius: var(--radius-full);
+}
+
+.lineFill {
+  position: absolute;
+  height: 100%;
+  background: linear-gradient(90deg, var(--color-primary), var(--color-secondary));
+  border-radius: var(--radius-full);
+  z-index: 1;
+}
+
+.step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  z-index: 2;
+}
+
+.stepCircle {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 3px solid var(--color-border);
+  background: var(--color-white);
+  transition: all 0.3s ease;
+  font-size: 1.2rem;
+}
+
+.stepLabel {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--color-text-lighter);
+  transition: all 0.3s ease;
+  white-space: nowrap;
+}
+
+/* States */
+.active .stepCircle {
+  border-color: var(--color-primary);
+  background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+  color: white;
+  box-shadow: 0 4px 15px rgba(255, 107, 157, 0.3);
+}
+
+.active .stepLabel {
+  color: var(--color-primary);
+  font-weight: 700;
+}
+
+.active .stepIcon {
+  filter: brightness(10);
+}
+
+.completed .stepCircle {
+  border-color: var(--color-green);
+  background: var(--color-green);
+  color: white;
+}
+
+.completed .stepLabel {
+  color: var(--color-green);
+  font-weight: 600;
+}
+
+.upcoming .stepCircle {
+  border-color: var(--color-border);
+  background: var(--color-bg-alt);
+}
+
+.upcoming .stepLabel {
+  color: var(--color-text-lighter);
+}
+
+@media (max-width: 480px) {
+  .stepCircle {
+    width: 40px;
+    height: 40px;
+    font-size: 1rem;
+  }
+
+  .stepLabel {
+    font-size: 0.7rem;
+  }
+}

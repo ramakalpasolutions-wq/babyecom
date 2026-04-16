@@ -1,0 +1,230 @@
+/* Tabs.module.css */
+
+/* ─── Tabs container ─── */
+.tabs {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.tabs.vertical {
+  flex-direction: row;
+  gap: 24px;
+}
+
+.tabs.fullWidth .tabList {
+  width: 100%;
+}
+
+.tabs.fullWidth .tab {
+  flex: 1;
+}
+
+/* ─── Tab list ─── */
+.tabList {
+  display: flex;
+  position: relative;
+  gap: 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.tabList::-webkit-scrollbar {
+  display: none;
+}
+
+.vertical .tabList {
+  flex-direction: column;
+  min-width: 180px;
+}
+
+/* Variant-specific tab list styles */
+.underline .tabList {
+  border-bottom: 2px solid var(--border-color, #e5e7eb);
+  gap: 0;
+}
+
+.enclosed .tabList {
+  background: var(--bg-secondary, #f3f4f6);
+  border-radius: var(--radius-lg, 16px);
+  padding: 4px;
+}
+
+/* ─── Tab button ─── */
+.tab {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 20px;
+  font-family: var(--font-body, 'Poppins', sans-serif);
+  font-weight: 500;
+  font-size: 0.938rem;
+  color: var(--text-secondary, #6b7280);
+  background: none;
+  border: none;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 0.2s ease, background-color 0.2s ease;
+  z-index: 1;
+  border-radius: var(--radius-sm, 6px);
+}
+
+.tab:hover:not(.tabDisabled) {
+  color: var(--text-primary, #1a1a2e);
+}
+
+.tab:focus-visible {
+  outline: 2px solid var(--primary, #ff6b9d);
+  outline-offset: -2px;
+}
+
+.tabActive {
+  color: var(--primary, #ff6b9d);
+}
+
+.tabDisabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Size variants */
+.sm .tab {
+  padding: 6px 14px;
+  font-size: 0.813rem;
+}
+
+.lg .tab {
+  padding: 14px 28px;
+  font-size: 1.063rem;
+}
+
+/* Tab content layout */
+.tabContent {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  position: relative;
+  z-index: 1;
+}
+
+.tabIcon {
+  display: flex;
+  align-items: center;
+  font-size: 1.1em;
+}
+
+.tabLabel {
+  line-height: 1.2;
+}
+
+.tabBadge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  font-size: 0.688rem;
+  font-weight: 600;
+  background: var(--primary, #ff6b9d);
+  color: white;
+  border-radius: 10px;
+}
+
+/* ─── Indicator ─── */
+.indicator {
+  position: absolute;
+  background: var(--primary, #ff6b9d);
+  border-radius: 2px;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.underline .indicator {
+  border-radius: 2px 2px 0 0;
+}
+
+/* ─── Pill background ─── */
+.pillBg {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-md, 10px);
+  z-index: 0;
+}
+
+.pills .pillBg {
+  background: var(--primary, #ff6b9d);
+}
+
+.pills .tabActive {
+  color: white;
+}
+
+.soft .pillBg {
+  background: var(--bg-accent, #fff0f5);
+}
+
+.soft .tabActive {
+  color: var(--primary, #ff6b9d);
+}
+
+.enclosed .pillBg {
+  background: white;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  border-radius: var(--radius-md, 12px);
+}
+
+.enclosed .tabActive {
+  color: var(--primary, #ff6b9d);
+}
+
+/* ─── Tab panels ─── */
+.tabPanels {
+  padding-top: 20px;
+  min-height: 0;
+}
+
+.vertical .tabPanels {
+  padding-top: 0;
+  flex: 1;
+}
+
+.tabPanel {
+  outline: none;
+}
+
+.tabPanelHidden {
+  display: none;
+}
+
+/* ─── Responsive ─── */
+@media (max-width: 640px) {
+  .tabs.vertical {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .vertical .tabList {
+    flex-direction: row;
+    min-width: 0;
+    overflow-x: auto;
+  }
+
+  .tab {
+    padding: 8px 16px;
+    font-size: 0.875rem;
+  }
+}
+
+/* ─── Reduced motion ─── */
+@media (prefers-reduced-motion: reduce) {
+  .tab {
+    transition: none;
+  }
+
+  .indicator {
+    transition: all 0.1s ease !important;
+  }
+}

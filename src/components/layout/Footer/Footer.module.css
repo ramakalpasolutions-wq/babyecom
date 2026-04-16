@@ -1,0 +1,31 @@
+/* Footer Component Styles */
+
+.footerGradient {
+  background: linear-gradient(180deg, #1a1a2e 0%, #16213e 100%);
+}
+
+.footerLink {
+  position: relative;
+  display: inline-block;
+  transition: color 0.2s, transform 0.2s;
+}
+
+.footerLink::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: #FF6B9D;
+  transition: width 0.3s ease;
+}
+
+.footerLink:hover::after {
+  width: 100%;
+}
+
+.footerLink:hover {
+  color: #FF6B9D;
+  transform: translateX(4px);
+}

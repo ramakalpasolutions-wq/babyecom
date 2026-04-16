@@ -1,0 +1,29 @@
+/* Header Component Styles */
+
+/* Gradient animation for top bar */
+@keyframes gradient-x {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+.gradientBar {
+  background: linear-gradient(90deg, #FF6B9D, #6C5CE7, #FF6B9D);
+  background-size: 200% 100%;
+  animation: gradient-x 4s ease infinite;
+}
+
+/* Hide scrollbar for quick links */
+.scrollHide {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.scrollHide::-webkit-scrollbar {
+  display: none;
+}
+
+/* Header scroll transition */
+.headerScrolled {
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}

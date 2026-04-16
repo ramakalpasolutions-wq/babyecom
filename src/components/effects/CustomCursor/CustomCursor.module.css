@@ -1,0 +1,167 @@
+/* ============================================
+   CustomCursor - Styles
+   ============================================ */
+
+/* ===== BASE CURSOR - Hidden by default ===== */
+.dot,
+.ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0;
+  transition: opacity 0.3s ease, width 0.3s ease, height 0.3s ease, background-color 0.3s ease;
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+/* ===== DOT (Inner - 8px) ===== */
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--color-primary);
+  mix-blend-mode: difference;
+}
+
+/* ===== RING (Outer - 40px) ===== */
+.ring {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 2px solid var(--color-primary);
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  mix-blend-mode: difference;
+}
+
+/* ===== VISIBLE STATE ===== */
+.visible {
+  opacity: 1;
+}
+
+/* ===== HOVER STATE (links, buttons) ===== */
+.dot.hover {
+  width: 6px;
+  height: 6px;
+  background-color: var(--color-primary);
+}
+
+.ring.hover {
+  width: 60px;
+  height: 60px;
+  border-color: var(--color-primary);
+  background-color: rgba(255, 107, 157, 0.1);
+}
+
+/* ===== IMAGE STATE (product images, gallery) ===== */
+.dot.image {
+  width: 0;
+  height: 0;
+  opacity: 0;
+}
+
+.ring.image {
+  width: 80px;
+  height: 80px;
+  border-color: var(--color-primary);
+  background-color: rgba(255, 107, 157, 0.85);
+  mix-blend-mode: normal;
+}
+
+/* ===== HIDDEN STATE ===== */
+.dot.hidden,
+.ring.hidden {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+/* ===== CURSOR TEXT ===== */
+.cursorText {
+  font-family: var(--font-body);
+  font-size: 0.65rem;
+  font-weight: 600;
+  color: white;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  white-space: nowrap;
+  user-select: none;
+}
+
+/* ===== RIPPLE CONTAINER ===== */
+.rippleContainer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9998;
+  overflow: hidden;
+}
+
+/* ===== RIPPLE EFFECT ===== */
+.ripple {
+  position: absolute;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 107, 157, 0.3) 0%,
+    transparent 70%
+  );
+  transform: translate(-50%, -50%);
+  animation: cursorRipple 0.6s ease-out forwards;
+  pointer-events: none;
+}
+
+@keyframes cursorRipple {
+  0% {
+    width: 0;
+    height: 0;
+    opacity: 0.5;
+  }
+  100% {
+    width: 100px;
+    height: 100px;
+    opacity: 0;
+  }
+}
+
+/* ===== HIDE NATIVE CURSOR (when custom cursor is active) ===== */
+:global(html:not(.touch)) {
+  cursor: none;
+}
+
+:global(html:not(.touch) a),
+:global(html:not(.touch) button),
+:global(html:not(.touch) input),
+:global(html:not(.touch) textarea),
+:global(html:not(.touch) select),
+:global(html:not(.touch) [role="button"]) {
+  cursor: none;
+}
+
+/* ===== REDUCED MOTION ===== */
+@media (prefers-reduced-motion: reduce) {
+  .dot,
+  .ring {
+    transition: none;
+  }
+
+  .ripple {
+    animation: none;
+    display: none;
+  }
+}
+
+/* ===== HIDE ON TOUCH DEVICES ===== */
+@media (hover: none) and (pointer: coarse) {
+  .dot,
+  .ring,
+  .rippleContainer {
+    display: none !important;
+  }
+}

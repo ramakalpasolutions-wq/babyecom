@@ -1,0 +1,82 @@
+/* SplitText.module.css */
+
+.splitText {
+  display: inline-block;
+  overflow: hidden;
+}
+
+.word {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.char {
+  display: inline-block;
+}
+
+.line {
+  display: block;
+  overflow: hidden;
+}
+
+.space {
+  display: inline-block;
+  width: 0.25em;
+}
+
+/* Highlight styles */
+.highlight {
+  position: relative;
+  display: inline;
+  z-index: 0;
+}
+
+.highlightBg {
+  position: absolute;
+  bottom: 0;
+  left: -2px;
+  right: -2px;
+  height: 40%;
+  transform-origin: left center;
+  z-index: -1;
+  border-radius: 2px;
+}
+
+/* Cursor effect for typewriter */
+.cursor {
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  background-color: currentColor;
+  margin-left: 2px;
+  animation: blink 1s step-end infinite;
+  vertical-align: text-bottom;
+}
+
+@keyframes blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .splitText {
+    overflow: visible;
+  }
+
+  .char,
+  .word,
+  .line {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .highlightBg {
+    transform: scaleX(1) !important;
+  }
+}

@@ -1,0 +1,187 @@
+/* Pagination.module.css */
+
+.pagination {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.paginationList {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+/* ─── Page button ─── */
+.pageBtn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 40px;
+  height: 40px;
+  padding: 0 4px;
+  font-family: var(--font-body, 'Poppins', sans-serif);
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-secondary, #6b7280);
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-sm, 8px);
+  cursor: pointer;
+  transition: color 0.2s ease, background-color 0.2s ease, transform 0.15s ease;
+  user-select: none;
+}
+
+.pageBtn:hover:not(:disabled):not(.active) {
+  background: var(--bg-secondary, #f3f4f6);
+  color: var(--text-primary, #1a1a2e);
+}
+
+.pageBtn:active:not(:disabled) {
+  transform: scale(0.95);
+}
+
+.pageBtn:focus-visible {
+  outline: 2px solid var(--primary, #ff6b9d);
+  outline-offset: 2px;
+}
+
+.pageBtn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.pageBtn.active {
+  color: white;
+  font-weight: 600;
+}
+
+/* Active background with layout animation */
+.activeBg {
+  position: absolute;
+  inset: 0;
+  background: var(--gradient-primary, linear-gradient(135deg, #ff6b9d, #6c5ce7));
+  border-radius: inherit;
+  z-index: 0;
+  box-shadow: 0 4px 12px rgba(255, 107, 157, 0.3);
+}
+
+.pageNumber {
+  position: relative;
+  z-index: 1;
+}
+
+/* Nav buttons */
+.navBtn {
+  font-size: 1.1rem;
+}
+
+/* Dots */
+.dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 40px;
+  height: 40px;
+  color: var(--text-tertiary, #9ca3af);
+  font-size: 1rem;
+  letter-spacing: 2px;
+  user-select: none;
+}
+
+/* Page info */
+.pageInfo {
+  font-family: var(--font-body, 'Poppins', sans-serif);
+  font-size: 0.813rem;
+  color: var(--text-tertiary, #9ca3af);
+}
+
+.pageInfo strong {
+  color: var(--text-primary, #1a1a2e);
+  font-weight: 600;
+}
+
+/* ─── Size variants ─── */
+.sm .pageBtn {
+  min-width: 32px;
+  height: 32px;
+  font-size: 0.75rem;
+}
+
+.lg .pageBtn {
+  min-width: 48px;
+  height: 48px;
+  font-size: 1rem;
+}
+
+/* ─── Variant styles ─── */
+.rounded .pageBtn {
+  border-radius: 50%;
+}
+
+.bordered .pageBtn {
+  border: 1px solid var(--border-color, #e5e7eb);
+}
+
+.bordered .pageBtn.active {
+  border-color: var(--primary, #ff6b9d);
+}
+
+.bordered .pageBtn:hover:not(:disabled):not(.active) {
+  border-color: var(--primary, #ff6b9d);
+}
+
+.minimal .pageBtn {
+  min-width: auto;
+  padding: 4px 8px;
+  background: none;
+}
+
+.minimal .activeBg {
+  display: none;
+}
+
+.minimal .active {
+  color: var(--primary, #ff6b9d);
+  border-bottom: 2px solid var(--primary, #ff6b9d);
+  border-radius: 0;
+}
+
+/* ─── Responsive ─── */
+@media (max-width: 480px) {
+  .paginationList {
+    gap: 2px;
+  }
+
+  .pageBtn {
+    min-width: 36px;
+    height: 36px;
+    font-size: 0.813rem;
+  }
+
+  .navBtn {
+    display: none;
+  }
+
+  /* Show prev/next but hide first/last on mobile */
+  .navBtn:nth-child(2),
+  .navBtn:nth-last-child(2) {
+    display: flex;
+  }
+}
+
+/* ─── Reduced motion ─── */
+@media (prefers-reduced-motion: reduce) {
+  .pageBtn {
+    transition: none;
+  }
+
+  .activeBg {
+    transition: none !important;
+  }
+}

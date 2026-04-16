@@ -1,0 +1,68 @@
+/* ============================================
+   TiltCard - Styles
+   ============================================ */
+
+.perspective {
+  perspective: 1000px;
+  transform-style: preserve-3d;
+}
+
+.tiltCard {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  will-change: transform;
+  backface-visibility: hidden;
+  cursor: default;
+}
+
+.flippable {
+  cursor: pointer;
+  transform-style: preserve-3d;
+}
+
+/* ===== FACES (for flip) ===== */
+.face {
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+}
+
+.front {
+  position: relative;
+}
+
+.back {
+  position: absolute;
+  inset: 0;
+  transform: rotateY(180deg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--gradient-primary);
+  color: white;
+  padding: var(--space-6);
+  border-radius: inherit;
+}
+
+/* ===== GLARE OVERLAY ===== */
+.glare {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  z-index: 2;
+  transition: background 0.1s ease;
+}
+
+/* ===== REDUCED MOTION ===== */
+@media (prefers-reduced-motion: reduce) {
+  .tiltCard {
+    will-change: auto;
+    transform: none !important;
+  }
+
+  .glare {
+    display: none;
+  }
+}

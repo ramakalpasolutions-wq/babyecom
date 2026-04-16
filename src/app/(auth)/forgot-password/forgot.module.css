@@ -1,0 +1,44 @@
+/* src/app/(auth)/forgot-password/forgot.module.css */
+
+.successState {
+  text-align: center;
+  padding: 1rem 0 2rem;
+}
+
+.successIcon {
+  font-size: 4rem;
+  margin-bottom: 1rem;
+}
+
+.successTitle {
+  font-family: var(--font-heading);
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--color-text);
+  margin-bottom: 0.5rem;
+}
+
+.successText {
+  font-size: 0.9rem;
+  color: var(--color-text-light);
+  line-height: 1.6;
+  margin-bottom: 1rem;
+}
+
+.successText strong {
+  color: var(--color-text);
+}
+
+.resendText {
+  font-size: 0.85rem;
+  color: var(--color-text-lighter);
+}
+
+.resendButton {
+  background: transparent;
+  border: none;
+  color: var(--color-primary);
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: underline;
+}

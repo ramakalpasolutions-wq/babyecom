@@ -1,0 +1,345 @@
+/* src/components/checkout/AddressForm/AddressForm.module.css */
+
+.container {
+  background: var(--color-white);
+  border-radius: var(--radius-xl);
+  padding: 2rem;
+  box-shadow: var(--shadow-md);
+}
+
+.title {
+  font-family: var(--font-heading);
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--color-text);
+  margin-bottom: 1.5rem;
+}
+
+.sectionLabel {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-text-light);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 0.75rem;
+}
+
+/* Saved addresses */
+.savedAddresses {
+  margin-bottom: 1.5rem;
+}
+
+.addressList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.addressCard {
+  display: flex;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.addressCard:hover {
+  border-color: rgba(255, 107, 157, 0.3);
+  background: var(--color-bg-warm);
+}
+
+.addressSelected {
+  border-color: var(--color-primary) !important;
+  background: rgba(255, 107, 157, 0.03) !important;
+  box-shadow: 0 0 0 3px rgba(255, 107, 157, 0.1);
+}
+
+.addressRadio {
+  padding-top: 2px;
+}
+
+.radioOuter {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2px solid var(--color-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.3s ease;
+}
+
+.radioChecked {
+  border-color: var(--color-primary);
+}
+
+.radioInner {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--color-primary);
+}
+
+.addressInfo {
+  flex: 1;
+}
+
+.addressTop {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.25rem;
+}
+
+.addressTop strong {
+  font-size: 0.95rem;
+  color: var(--color-text);
+}
+
+.addressType {
+  padding: 0.1rem 0.5rem;
+  background: var(--color-bg-alt);
+  border-radius: var(--radius-full);
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--color-text-light);
+}
+
+.defaultBadge {
+  padding: 0.1rem 0.5rem;
+  background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+  color: white;
+  border-radius: var(--radius-full);
+  font-size: 0.65rem;
+  font-weight: 700;
+}
+
+.addressText {
+  font-size: 0.85rem;
+  color: var(--color-text-light);
+  line-height: 1.4;
+}
+
+.addressPhone {
+  font-size: 0.8rem;
+  color: var(--color-text-lighter);
+  margin-top: 0.25rem;
+}
+
+.addNewButton {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.25rem;
+  background: transparent;
+  border: 2px dashed var(--color-primary);
+  border-radius: var(--radius-md);
+  color: var(--color-primary);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  width: 100%;
+  justify-content: center;
+}
+
+.addNewButton:hover {
+  background: rgba(255, 107, 157, 0.05);
+}
+
+/* Form */
+.form {
+  overflow: hidden;
+}
+
+.backToSaved {
+  display: inline-flex;
+  align-items: center;
+  background: transparent;
+  border: none;
+  color: var(--color-primary);
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  padding: 0;
+  margin-bottom: 1rem;
+}
+
+.formGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.formGrid .field:nth-child(3) {
+  grid-column: 1 / -1;
+}
+
+.formGrid .field:nth-child(4) {
+  grid-column: 1 / -1;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  position: relative;
+}
+
+.label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--color-text-light);
+  transition: color 0.3s ease;
+}
+
+.input,
+.select {
+  padding: 0.75rem 1rem;
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-md);
+  font-size: 0.9rem;
+  font-family: var(--font-body);
+  color: var(--color-text);
+  background: var(--color-white);
+  transition: all 0.3s ease;
+  outline: none;
+}
+
+.input:focus,
+.select:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(255, 107, 157, 0.1);
+}
+
+.input::placeholder {
+  color: var(--color-text-lighter);
+}
+
+.fieldError .input,
+.fieldError .select {
+  border-color: var(--color-red);
+}
+
+.fieldError .label {
+  color: var(--color-red);
+}
+
+.fieldFilled .input,
+.fieldFilled .select {
+  border-color: var(--color-green);
+}
+
+.errorText {
+  font-size: 0.75rem;
+  color: var(--color-red);
+  overflow: hidden;
+}
+
+/* Type selector */
+.typeSelector {
+  margin-top: 1rem;
+}
+
+.typeLabel {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-text-light);
+  margin-bottom: 0.5rem;
+}
+
+.typeOptions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.typeOption {
+  padding: 0.5rem 1rem;
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-full);
+  background: transparent;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  color: var(--color-text-light);
+}
+
+.typeActive {
+  border-color: var(--color-primary);
+  background: rgba(255, 107, 157, 0.05);
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+/* Actions */
+.actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.backButton {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  border: 2px solid var(--color-border);
+  background: transparent;
+  border-radius: var(--radius-lg);
+  color: var(--color-text-light);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.backButton:hover {
+  border-color: var(--color-text-light);
+}
+
+.continueButton {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.85rem 2rem;
+  background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+  color: white;
+  border: none;
+  border-radius: var(--radius-lg);
+  font-size: 0.95rem;
+  font-weight: 600;
+  font-family: var(--font-heading);
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(255, 107, 157, 0.3);
+  transition: all 0.3s ease;
+}
+
+.continueButton:hover {
+  box-shadow: 0 6px 20px rgba(255, 107, 157, 0.4);
+}
+
+@media (max-width: 640px) {
+  .formGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .actions {
+    flex-direction: column;
+  }
+
+  .backButton,
+  .continueButton {
+    justify-content: center;
+    width: 100%;
+  }
+
+  .container {
+    padding: 1.5rem;
+  }
+}
